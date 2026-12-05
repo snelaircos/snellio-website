@@ -7,7 +7,7 @@ import JsonLd    from '@/components/seo/JsonLd'
 import Container from '@/components/ui/Container'
 import Button    from '@/components/ui/Button'
 import Cta       from '@/components/sections/Cta'
-import { CERTS } from '@/lib/constants'
+import { CERTS, TRIAL_DAGEN } from '@/lib/constants'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Functies, Wat kan Snellio?',
@@ -137,7 +137,7 @@ export default function FeaturesPage() {
           <p className="text-[var(--text2)] text-lg leading-relaxed max-w-xl mx-auto mb-10">
             Snellio is gebouwd door een installateur, voor installateurs. Iedere functie is ingegeven door echte werksituaties in de koeltechniek.
           </p>
-          <Button href="/registreren" size="lg">Start 14 dagen gratis →</Button>
+          <Button href="/registreren" size="lg">Start {TRIAL_DAGEN} dagen gratis →</Button>
         </Container>
       </section>
 

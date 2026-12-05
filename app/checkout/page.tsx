@@ -8,7 +8,7 @@ import { fmtEuro } from '@/lib/pricing'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Checkout, Start je gratis proefperiode',
-  description: 'Maak je account aan en probeer Snellio 14 dagen gratis. Geen betaling, geen incassomachtiging, geen pakketkeuze nodig.',
+  description: `Maak je account aan en probeer Snellio ${TRIAL_DAGEN} dagen gratis. Geen betaling, geen incassomachtiging, geen pakketkeuze nodig.`,
   path:        '/checkout',
   // Transactiepagina: geen zoekwaarde, hoort niet in Google.
   noIndex:     true,
@@ -41,7 +41,7 @@ export default function CheckoutPage({ searchParams }: Props) {
             <div className="inline-flex items-center gap-2 bg-[rgba(10,187,214,.1)] border border-[rgba(10,187,214,.3)] rounded-full px-4 py-1.5 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--cyan)] animate-pulse" />
               <span className="font-mono text-[.68rem] text-[var(--accent)] tracking-[.08em] uppercase">
-                Probeer 14 dagen gratis
+                Probeer {TRIAL_DAGEN} dagen gratis
               </span>
             </div>
 

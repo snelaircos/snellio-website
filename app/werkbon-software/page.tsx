@@ -57,7 +57,7 @@ const basis   = planById('basis')
 // WebPage.primaryImageOfPage.
 const werkbonFoto = {
   src:           '/werkbon-voorbeeld.png',
-  alt:           'Werkbon uit Snellio als pdf: bedrijfsgegevens met BRL 100-nummer, klant en installatie met koudemiddel en vulling, monteur en tijden, uitgevoerde handeling, notities met materialen en de handtekening van de klant met naam, datum en tijdstip',
+  alt:           'Werkbon uit Snellio als pdf: bedrijfsgegevens met BRL 100-nummer, klant en installatie met koudemiddel en vulling, monteur en tijden, uitgevoerde handeling, notities en de handtekening van de klant met naam, datum en tijdstip',
   caption:       'Werkbon in Snellio met koeltechnische handelingen en handtekening. Screenshot: 16 september 2026.',
   datePublished: '2026-09-16',
   width:         1236,
@@ -94,19 +94,19 @@ const werkbonVelden: [string, string, string][] = [
 
 const stappen = [
   { nr: '1', titel: 'Maak een werkorder aan.',        tekst: 'Kies klant, locatie en installatie. Klant- en installatiegegevens (merk, type, koudemiddel, vulling, serienummer) staan al ingevuld.' },
-  { nr: '2', titel: 'Voer de handelingen in.',        tekst: 'Per type handeling de bijbehorende velden: druk, temperatuur, vacuüm en standtijd, koudemiddel uit welke fles, resultaat van de lekcontrole. Foto’s en bijlagen erbij.' },
+  { nr: '2', titel: 'Voer de handelingen in.',        tekst: 'Per type handeling de bijbehorende velden: druk, temperatuur, vacuüm en standtijd, koudemiddel uit welke fles, resultaat van de lekcontrole. Foto’s en documenten voeg je als bijlage toe aan de werkorder.' },
   { nr: '3', titel: 'De klant tekent op het scherm.', tekst: 'Naam, datum en tijdstip worden vastgelegd. De monteur tekent ook.' },
-  { nr: '4', titel: 'Pdf klaar en verstuurd.',        tekst: 'De werkbon gaat per e-mail naar de klant. De handelingen staan in het logboek van de installatie, de koudemiddelboeking in de flesbalans, en je maakt met één klik de factuur aan.' },
+  { nr: '4', titel: 'Pdf klaar en verstuurd.',        tekst: 'De werkbon gaat per e-mail naar de klant. De handelingen staan in het logboek van de installatie, de koudemiddelboeking in de flesbalans. De factuur maak je vanaf de werkorder.' },
 ]
 
 const functies = [
   { icon: '✍️', title: 'Digitale handtekening ter plaatse',         desc: 'Klant en monteur tekenen op telefoon of tablet. Naam, datum en tijdstip staan op de pdf.' },
   { icon: '🔧', title: 'Koeltechnische handelingen met eigen velden', desc: 'Inbedrijfstelling, lekcontrole, drukbeproeving, vacumeren, koudemiddel toevoegen of terugwinnen, buitendienststelling. Elk type zijn eigen meetvelden.' },
   { icon: '🏠', title: 'Werkbon gekoppeld aan de installatie',       desc: 'Elke bon hangt aan een installatie met type, merk, koudemiddel, vulling en serienummer. De handelingen komen in het logboek per installatie, te openen via de QR-code op de kenplaat.' },
-  { icon: '📷', title: 'Foto’s en bijlagen',                         desc: 'Bij de werkbon, terug te vinden in het klantdossier.' },
-  { icon: '🧾', title: 'Direct factureren',                          desc: 'Van werkbon naar factuur in één klik. De factuur gaat per e-mail met een betaallink via Mollie; de klant betaalt met iDEAL of Wero. Koppeling met Moneybird, WeFact en Exact Online.' },
+  { icon: '📷', title: 'Foto’s en documenten als bijlage',          desc: 'Foto’s en documenten voeg je als bijlage toe aan de werkorder.' },
+  { icon: '🧾', title: 'Factureren vanaf de werkorder',              desc: 'In Snellio maak je de factuur vanaf de werkorder. Die gaat per e-mail met een betaallink via Mollie; de klant betaalt met iDEAL of Wero. Koppeling met Moneybird, WeFact en Exact Online.' },
   { icon: '📤', title: 'Automatisch e-mailen',                       desc: 'De pdf gaat direct na ondertekening naar de klant. Adres aanpasbaar, verzending uit te stellen.' },
-  { icon: '📁', title: 'Archief per klant en installatie',           desc: 'Werkbonnen, foto’s en logboek bij elkaar. De werkregistratie blijft bewaard zolang je account bestaat; BRL 100 vraagt minimaal vijf jaar.' },
+  { icon: '📁', title: 'Archief per klant en installatie',           desc: 'Werkbonnen en logboek per klant en installatie bij elkaar, met de bijlagen bij elke werkorder. De werkregistratie blijft bewaard zolang je account bestaat; BRL 100 vraagt minimaal vijf jaar.' },
   { icon: '🦺', title: 'Veiligheidsdossier bij brandbare koudemiddelen', desc: 'Bij werk aan R290 maakt Snellio bij de werkorder een TRA, een werkvergunning waar die nodig is, en een LMRA die de monteur ter plaatse invult. BRL 100 versie 3.0 vraagt de TRA als het werk risico’s meebrengt; de LMRA is een werkwijze uit de VCA-praktijk, geen wettelijke eis.' },
 ]
 
@@ -121,7 +121,7 @@ const oplossingen = [
   { title: 'Werkbon op telefoon of tablet.', desc: 'Alles op locatie ingevuld, direct verstuurd.' },
   { title: 'Vaste velden per handeling.',    desc: 'De software vraagt wat BRL 100 wil zien.' },
   { title: 'Werkbon is het logboek.',        desc: 'Elke handeling komt in het logboek van de installatie en in de flesbalans, zonder tweede invoer.' },
-  { title: 'Factuur in één klik.',           desc: 'Regels overgenomen, betaallink erbij.' },
+  { title: 'Factuur vanaf de werkorder.',    desc: 'Met een betaallink via Mollie; de klant betaalt met iDEAL of Wero.' },
 ]
 
 const doelgroepen = [
@@ -141,7 +141,7 @@ const prijsAntwoord =
 const faqs = [
   {
     question: 'Wat is een werkbon app?',
-    answer:   'Een werkbon app is software waarmee een monteur de werkbon op locatie digitaal invult op telefoon of tablet: werkzaamheden, uren, materialen, meetwaarden en foto’s. De klant tekent op het scherm en de pdf gaat direct naar de klant en naar je administratie. Snellio is een werkbon app voor koeltechniek en airco: de werkbon hangt aan een installatie en de handelingen komen in het logboek van die installatie.',
+    answer:   'Een werkbon app is software waarmee een monteur de werkbon op locatie digitaal invult op telefoon of tablet: werkzaamheden, uren en meetwaarden. De klant tekent op het scherm en de pdf gaat direct naar de klant en naar je administratie. Snellio is een werkbon app voor koeltechniek en airco: de werkbon hangt aan een installatie en de handelingen komen in het logboek van die installatie.',
   },
   {
     question: 'Wat moet er op een werkbon staan?',
@@ -160,8 +160,8 @@ const faqs = [
     answer:   'Ja. Snellio is een webapplicatie voor smartphone en tablet, op iOS en Android, zonder installatie uit een app store.',
   },
   {
-    question: 'Kan ik direct factureren vanuit de werkbon?',
-    answer:   'Ja. Na ondertekening maak je met één klik een factuur aan; de regels worden overgenomen uit de werkbon. De factuur gaat per e-mail met een betaallink via Mollie; de klant betaalt met iDEAL of Wero. De factuur gaat mee naar Moneybird, WeFact of Exact Online als je die koppeling gebruikt.',
+    question: 'Kan ik factureren vanuit de werkorder?',
+    answer:   'Ja. In Snellio maak je de factuur vanaf de werkorder. Die gaat per e-mail met een betaallink via Mollie; de klant betaalt met iDEAL of Wero. De factuur gaat mee naar Moneybird, WeFact of Exact Online als je die koppeling gebruikt.',
   },
   {
     question: 'Werkt Snellio met mijn boekhoudpakket?',
@@ -251,13 +251,13 @@ export default function WerkbonSoftwarePage() {
         heading="Werkbon app voor installateurs"
         headingAccent="in koeltechniek en airco."
         meta={<UpdatedOn dateISO={WERKBON_PAGE.dateModified} label="Prijzen en functies gecontroleerd op" />}
-        sub="Een werkbon app vervangt de papieren bon: de monteur vult werkzaamheden, meetwaarden en materialen in op telefoon of tablet, de klant tekent op het scherm en de pdf gaat direct naar de klant. Voor een koeltechnisch bedrijf is die werkbon ook de werkregistratie die BRL 100 vraagt. Snellio bouwt de bon daarom rond de installatie, niet rond de klus."
+        sub="Een werkbon app vervangt de papieren bon: de monteur vult werkzaamheden en meetwaarden in op telefoon of tablet, de klant tekent op het scherm en de pdf gaat direct naar de klant. Voor een koeltechnisch bedrijf is die werkbon ook de werkregistratie die BRL 100 vraagt. Snellio bouwt de bon daarom rond de installatie, niet rond de klus."
         ctaPrimary={{ label: `Start ${TRIAL_DAGEN} dagen gratis →`, href: '/registreren' }}
         ctaSecondary={{ label: 'Bekijk prijzen', href: '/pricing' }}
         trustLine={`${TRIAL_DAGEN} dagen gratis • Geen creditcard nodig • Alle functies inbegrepen`}
         stats={[
           { value: '<span style="color:var(--cyan)">0</span>',        label: 'papier'                    },
-          { value: '1 <span style="color:var(--cyan)">klik</span>',   label: 'van werkbon naar factuur'  },
+          { value: '1 <span style="color:var(--cyan)">pdf</span>',    label: 'per handeling naar de klant' },
           { value: '5 <span style="color:var(--cyan)">jaar</span>',   label: 'werkregistratie bewaard'   },
         ]}
       />
@@ -268,7 +268,7 @@ export default function WerkbonSoftwarePage() {
         <div className={prose}>
           <p>
             Een werkbon app is software waarmee je werkbonnen op locatie digitaal invult, laat ondertekenen en
-            verstuurt. Uren, materialen, foto’s, meetwaarden en de handtekening van de klant staan in één document dat
+            verstuurt. Uren, meetwaarden en de handtekening van de klant staan in één document dat
             direct in je administratie zit. Generieke werkbon apps zijn gemaakt voor elke buitendienst. Snellio is
             gemaakt voor koeltechniek en airco: de werkbon hangt aan een installatie, de koeltechnische handelingen
             hebben hun eigen velden, en wat je invult komt in het logboek van die installatie.

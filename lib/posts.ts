@@ -285,7 +285,7 @@ const ALLE_POSTS: Post[] = [
       { question: 'Is de F-gassenregistratie in Snellio geschikt voor de BRL 100 audit?',
         answer:   'Ja. Registratie per fles en per installatie, met handelingen, hoeveelheden en datum, volgens BRL 100 versie 3.0. Het logboek is per installatie te tonen aan de auditor.' },
       { question: 'Moet ik een creditcard of incassomachtiging afgeven om te proberen?',
-        answer:   'Nee. De proefperiode van 14 dagen vraagt geen betaalgegevens. Na afloop kies je zelf: per maand of per jaar, via iDEAL-factuur of automatische incasso.' },
+        answer:   `Nee. De proefperiode van ${TRIAL_DAGEN} dagen vraagt geen betaalgegevens. Na afloop kies je zelf: per maand of per jaar, via iDEAL-factuur of automatische incasso.` },
       { question: 'Kan ik mijn bestaande klanten en installaties importeren?',
         answer:   'Ja. Klanten, locaties en contactpersonen importeer je zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over. Neem contact op als je hulp wilt bij de overstap.' },
     ],
@@ -350,72 +350,79 @@ const ALLE_POSTS: Post[] = [
 
       Ik heb het deze zomer bijzonder druk gehad. Maar aanvragen, planning, werkbonnen, facturen en registratie liepen zo vanzelf dat ik eigenlijk uitkijk naar de volgende drukke periode. Niet omdat ik van werken houd, dat ook, maar omdat het werk nu ophoudt als ik de bus dichtdoe.
 
-      Snellio is gebouwd door een monteur voor monteurs. Alles wat hierboven staat gebruik ik zelf, elke dag, in mijn eigen bus. Wil je het zien? [Probeer het 14 dagen gratis](/crm-voor-installateurs), zonder creditcard en zonder incassomachtiging.
+      Snellio is gebouwd door een monteur voor monteurs. Alles wat hierboven staat gebruik ik zelf, elke dag, in mijn eigen bus. Wil je het zien? [Probeer het ${TRIAL_DAGEN} dagen gratis](/crm-voor-installateurs), zonder creditcard en zonder incassomachtiging.
     `,
   },
+  // Herschreven 5-12-2026: je-vorm, wet- en regelgeving alleen uit
+  // docs/seo-geo/01-juridische-basis.md (§1 art. 5, 7 en 12, §2 BRL 100 §3),
+  // Snellio-claims uit 02-feature-factcheck.md (rijen 14, 16, 17, 67, 77 en
+  // de open rijen van 5-12-2026 over de kenplaat en logboekregels).
+  // Gecontroleerd in snellio-app main ec04f5e (lib/kenplaat.ts): geen
+  // "hermetisch gesloten" op de plaat, dus niet "alle velden uit art. 12".
   {
     slug:        'digitaal-logboek-qr-kenplaat',
-    title:       'De kenplaat wordt digitaal: het F-gas logboek achter een QR-code',
-    description: 'Snellio print kenplaten met de velden uit art. 12 en een QR-code. Wie de code scant, opent het digitale logboek van de installatie: specificaties én volledige werk-historie, direct bij het apparaat.',
+    title:       'Kenplaat met QR-code: het F-gas logboek van je installatie',
+    description: 'Print je kenplaat vanuit Snellio met koudemiddel, vulling en QR-code. Wie scant, ziet de installatie en de handelingen, zonder naam of adres van de klant.',
     category:    'Product',
     date:        '20 juli 2026',
     dateISO:     '2026-07-20',
-    dateModifiedISO: '2026-09-16',
+    dateModifiedISO: '2026-12-05',
     image: {
       src:     '/kenplaat-voorbeeld.png',
-      alt:     'Kenplaat van een koelinstallatie geprint vanuit Snellio, met de velden uit art. 12 van Verordening (EU) 2024/573 (koudemiddel, GWP, nominale vulling, CO₂-equivalent) en een QR-code naar het digitale logboek',
-      caption: 'Zo komt de kenplaat uit de printer: de velden uit art. 12 van Verordening (EU) 2024/573 en een QR-code naar het digitale logboek.',
+      alt:     'Kenplaat van een koelinstallatie geprint vanuit Snellio, met koudemiddel en GWP, nominale vulling, CO₂-equivalent en een QR-code naar het logboek',
+      caption: 'Een kenplaat uit Snellio: koudemiddel, GWP, vulling en CO₂-equivalent, met een QR-code naar het logboek.',
       width:   1400,
       height:  933,
     },
     content:     `
-      Elke koelinstallatie hoort een kenplaat en een logboek te hebben. De kenplaat vertelt wat er in de installatie
-      zit, het logboek vertelt wat ermee gebeurd is. In de praktijk is de kenplaat vaak handgeschreven en ligt het
-      logboek als map op kantoor of als Excel-bestand op een server, kilometers verwijderd van de installatie waar
-      een monteur er iets aan zou hebben. Snellio brengt die twee nu samen: een geprinte kenplaat met een QR-code
-      die het digitale logboek opent, precies daar waar het hoort: bij de installatie zelf.
+      Met Snellio print je op je eigen labelprinter een kenplaat met het koudemiddel, het GWP, de vulling in kilogram en het CO2-equivalent, en een QR-code. Wie de code scant, opent een openbare logboekpagina met de installatie en de handelingen, zonder naam of adres van de klant. De QR-code is een extra: de wet vraagt hem niet.
 
-      **Hoe het werkt**
+      ## Wat de wet vraagt: etiket en logboek
 
-      Vanuit het installatiedossier in Snellio print u met één klik een kenplaat op een kenplaatprinter
-      (126 × 84 mm label). De plaat bevat de velden uit art. 12 van de verordening (koudemiddel, GWP, vulling in
-      kilogram en CO₂-equivalent, de zin over gefluoreerde broeikasgassen) en daarnaast: installatie-identificatienummer,
-      leverancier, type, datum laatste controle, uw BRL 100-nummer en het BRL 200-nummer van de monteur. Bij natuurlijke
-      koudemiddelen zoals R290 of CO₂ blijft de zin over gefluoreerde broeikasgassen terecht achterwege.
+      Art. 12 van Verordening (EU) 2024/573 regelt het etiket op koel-, klimaat- en warmtepompapparatuur met F-gassen. Daarop staan:
+      - een vermelding dat de apparatuur F-gassen bevat;
+      - de naam van het gas;
+      - de hoeveelheid in kilogram en in CO2-equivalent, en het GWP;
+      - waar dat van toepassing is: "hermetisch gesloten".
 
-      Rechts op de plaat staat een QR-code. Wie die scant, met welke telefoon dan ook, opent het digitale logboek
-      van precies deze installatie.
+      Het etiket is duidelijk leesbaar en onuitwisbaar. Het zit bij de service-aansluitingen of op het deel waar het gas in zit. QR-codes, BRL-nummers en je bedrijfsgegevens vraagt art. 12 niet.
 
-      **Wat er in het digitale logboek staat**
+      Art. 7 vraagt een register per apparaat: het logboek. Dat geldt voor apparatuur die volgens art. 5 op lekkage gecontroleerd moet worden: vanaf 5 ton CO2-equivalent aan F-gassen, of vanaf 1 kg aan de gassen uit bijlage II deel 1 (HFO's). Voor hermetisch gesloten apparatuur gelden uitzonderingen.
 
-      Het logboek toont de specificaties van de installatie en de volledige werk-historie: elke vulling of aftapping
-      met datum en hoeveelheid, uitgevoerde handelingen zoals lektesten, en aanvullende logboekregels. Die historie
-      vult zichzelf: elke [werkbon](/werkbon-software) en elke [F-gas registratie](/f-gassen-registratie) die uw
-      monteurs in Snellio vastleggen, verschijnt automatisch in het logboek van de bijbehorende installatie. Er is
-      geen aparte administratie, het logboek is een ander venster op dezelfde data.
+      BRL 100 vraagt daarnaast een werkregistratie per handeling. En bij een kenplaat stel je volgens BRL 100 §3 vast of het etiket er is. Ontbreekt het, dan wijs je de exploitant daarop.
 
-      Belangrijk detail: het logboek is bewust publiek leesbaar zonder klantgegevens. Een scanner ziet de techniek,
-      de specificaties en de historie, maar geen namen, adressen of prijzen. Alleen de eigenaar kan, ingelogd,
-      regels toevoegen.
+      ## Wat er op de kenplaat uit Snellio staat
 
-      **Waarom dit handig is**
+      De kenplaat print je vanaf de installatiepagina in Snellio. De gegevens komen uit de installatie:
+      - het koudemiddel met het GWP;
+      - de nominale vulling in kilogram en het totaal in CO2-equivalent;
+      - bij F-gassen een zin dat de installatie gefluoreerde broeikasgassen bevat.
 
-      - **Voor uw monteurs**: bij een storing scant de monteur de plaat en ziet direct wat er ooit aan de
-        installatie is gedaan, ook door collega's. Geen telefoontjes naar kantoor, geen zoeken in mappen.
-      - **Voor inspecties en audits**: art. 7 van Verordening (EU) 2024/573 verplicht een register per apparaat boven
-        de drempel uit art. 5; BRL 100 vraagt een werkregistratie per handeling voor elke installatie. Met de QR-code
-        laat u een inspecteur ter plekke het complete logboek zien.
-      - **Voor collega-bedrijven en beheerders**: neemt een ander bedrijf het onderhoud over, of wil een
-        gebouwbeheerder weten wat er hangt, dan staat alle informatie op de plaat en achter de QR-code.
-      - **Voor de uitstraling**: een strak geprinte kenplaat met uw bedrijfsnaam oogt professioneler dan een
-        handgeschreven sticker, en hij blijft leesbaar.
+      Bij natuurlijke koudemiddelen zoals R290 en CO2 komt die zin er niet op. Dat zijn geen F-gassen. "Hermetisch gesloten" zet Snellio er niet op.
 
-      **Zelf kenplaten printen**
+      Daarnaast staan er extra's op: je bedrijfsnaam, de installateur, je BRL 100-nummer, het BRL 200-nummer van de monteur, het installatie-identificatienummer, de leverancier, de datum van de controle en de QR-code naar het logboek.
 
-      De functie staat voor alle Snellio-gebruikers klaar. Heeft u een kenplaatprinter, dan print u de plaat
-      direct vanuit het installatiedossier; het digitale logboek en de QR-code werken vanaf dat moment meteen.
-      Bekijk alle mogelijkheden op de [functiepagina](/features) of probeer het zelf met een
-      [gratis proefperiode van 14 dagen](/registreren).
+      ## Wat je ziet als je de QR-code scant
+
+      De QR-code opent een openbare logboekpagina met de installatie en de handelingen, zonder naam of adres van de klant. De handelingen die je monteurs op de [werkbon](/werkbon-software) vastleggen, komen in het logboek van die installatie. Je houdt dus geen aparte administratie bij.
+
+      Ben je ingelogd in je eigen Snellio-account, dan kun je op die pagina regels aan het logboek toevoegen. Het logboek maak je in Snellio ook als PDF: per installatie of als bundel per adres.
+
+      ## Waar het je helpt
+
+      - Bij een storing: de monteur scant de plaat en ziet welke handelingen er in Snellio zijn vastgelegd, ook die van collega's.
+      - Bij een audit of inspectie: je laat ter plekke de handelingen van de installatie zien. Het logboek als PDF heb je daarnaast in Snellio. Hoe de registratie werkt, lees je bij [F-gassen registratie](/f-gassen-registratie).
+      - Bij een overdracht: wil een gebouwbeheerder of een ander bedrijf weten wat er hangt, dan staan de gegevens op de plaat en de handelingen achter de QR-code.
+      - Op de unit: een geprinte kenplaat is beter leesbaar dan een handgeschreven sticker.
+
+      ## Zelf kenplaten printen
+
+      De kenplaat print je vanaf de installatiepagina in Snellio, op je eigen labelprinter. Bekijk de functies op de [functiepagina](/features) of probeer het zelf met een [gratis proefperiode van ${TRIAL_DAGEN} dagen](/registreren).
+
+      ## Bronnen
+
+      - [Verordening (EU) 2024/573, Nederlandse tekst (EUR-Lex)](https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R0573): art. 5, 7 en 12
+      - [BRL 100 versie 3.0, Rijkswaterstaat, 5 december 2025 (pdf via IPLO)](https://iplo.nl/publish/pages/228185/2025-12-05-brl100-versie-3-0-beveiligd-en-printbaar.pdf): §2.5.2 (werkregistratie per handeling) en §3 (kenplaat)
     `,
   },
   // Herschreven 5-12-2026 (akkoord Rudy op de inventaris): je-vorm, wet- en

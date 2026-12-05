@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE } from '@/lib/constants'
+import { SITE, TRIAL_DAGEN } from '@/lib/constants'
 
 // Doorverwijspagina naar de app. Het inloggen zelf gebeurt op
 // app.snellio.nl — deze pagina bevat bewust GEEN e-mail/wachtwoord-velden
@@ -49,7 +49,7 @@ export default function LoginPage({ searchParams }: Props) {
         </a>
 
         <p className='text-[var(--muted)] text-sm mt-6'>
-          Nog geen account? <Link href='/checkout' className='text-[var(--accent)] hover:underline'>Probeer 14 dagen gratis</Link>
+          Nog geen account? <Link href='/checkout' className='text-[var(--accent)] hover:underline'>Probeer {TRIAL_DAGEN} dagen gratis</Link>
         </p>
       </div>
     </div>

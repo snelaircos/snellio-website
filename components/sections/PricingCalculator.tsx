@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { BTW, JAAR_MAANDEN_BETAALD, ZELFBEDIENING_MAX_MONTEURS } from '@/lib/constants'
+import { BTW, JAAR_MAANDEN_BETAALD, TRIAL_DAGEN, ZELFBEDIENING_MAX_MONTEURS } from '@/lib/constants'
 import { planById, maandprijsVoorTeam, extraMonteurs, jaarprijs, fmtEuro } from '@/lib/pricing'
 
 // Kleine, puur client-side rekentool: hoeveel kost Pro of Enterprise voor
@@ -162,7 +162,7 @@ export default function PricingCalculator({ annual }: Props) {
           href="/registreren"
           className="inline-flex items-center justify-center bg-gradient-btn text-white font-bold text-sm py-3 px-6 rounded-xl shadow-[0_4px_20px_rgba(0,144,184,.3)] hover:-translate-y-0.5 transition-all"
         >
-          Start 14 dagen gratis →
+          Start {TRIAL_DAGEN} dagen gratis →
         </Link>
         <p className="text-[var(--muted2)] text-xs">
           Geen creditcard nodig. Je kiest je abonnement pas tijdens de proefperiode in Snellio.

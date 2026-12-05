@@ -5,7 +5,7 @@
 // daarna kiest de klant zelf in de app hoe hij betaalt.
 
 import { useState } from 'react'
-import { VOORWAARDEN } from '@/lib/constants'
+import { TRIAL_DAGEN, VOORWAARDEN } from '@/lib/constants'
 import { trackTrialSignupCompleted, attributionForServer } from '@/lib/tracking'
 
 // Zelfde eis als /api/aanmelden (Supabase zelf staat 6 toe).
@@ -81,7 +81,7 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
     return (
       <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-5 text-center text-sm">
         <p className="text-emerald-200 font-semibold mb-1">✓ Je account is aangemaakt</p>
-        <p className="text-[var(--text2)] mb-3">Je proefperiode van 14 dagen is gestart — zonder betaalgegevens. We sturen je door naar het inloggen…</p>
+        <p className="text-[var(--text2)] mb-3">Je proefperiode van {TRIAL_DAGEN} dagen is gestart, zonder betaalgegevens. We sturen je door naar het inloggen…</p>
         <a href={loginUrl} className="inline-block underline text-[var(--accent)] font-medium">Direct inloggen →</a>
       </div>
     )
@@ -141,7 +141,7 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
 
       <button type="submit" disabled={status === 'loading'}
         className="w-full bg-gradient-btn text-white font-semibold py-4 rounded-xl shadow-[0_4px_20px_rgba(0,144,184,.4)] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,144,184,.5)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0">
-        {status === 'loading' ? 'Account aanmaken...' : 'Start 14 dagen gratis — geen creditcard nodig →'}
+        {status === 'loading' ? 'Account aanmaken...' : `Start ${TRIAL_DAGEN} dagen gratis, geen creditcard nodig →`}
       </button>
 
       {status === 'email_exists' && (

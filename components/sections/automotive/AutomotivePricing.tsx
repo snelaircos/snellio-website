@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { AUTOMOTIVE_PLANS, BTW_AUTOMOTIVE as BTW } from '@/lib/constants'
+import { AUTOMOTIVE_PLANS, BTW_AUTOMOTIVE as BTW, TRIAL_DAGEN } from '@/lib/constants'
 
 // Light-theme pricing voor /automotive. Witte cards op #f4f7fa.
 // Pro card heeft "Aanbevolen"-pill in cyan, zoals het Claude Design ontwerp voorschrijft.
@@ -124,7 +124,7 @@ export default function AutomotivePricing() {
       </div>
 
       <p className="text-center text-xs text-[#5f7791] mt-8">
-        Probeer alle pakketten 14 dagen gratis · Maandelijks opzegbaar · Alle prijzen {BTW.short}
+        Probeer alle pakketten {TRIAL_DAGEN} dagen gratis · Maandelijks opzegbaar · Alle prijzen {BTW.short}
       </p>
     </div>
   )
