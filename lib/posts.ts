@@ -70,7 +70,7 @@ const ALLE_POSTS: Post[] = [
     category:    'Regelgeving',
     date:        '7 november 2026',
     dateISO:     '2026-11-07',
-    dateModifiedISO: '2026-11-07',
+    dateModifiedISO: '2026-12-05',
     readTime:    '9 min',
     schemaType:  'Article',
     tags:        ['brl 100 audit', 'transitie-audit', 'brl 100 versie 3.0', 'auditmap', 'f-gassen registratie', 'kwaliteitshandboek'],
@@ -89,13 +89,13 @@ const ALLE_POSTS: Post[] = [
 
       De auditor wil geen map vol papier. De auditor wil bewijs dat je werkt zoals je handboek zegt.
 
-      Twee audits van de afgelopen weken laten zien dat het anders kan. Bij mijn eigen Kiwa-audit kwam ik er zonder tekortkomingen doorheen. Een collega-installateur die bij Bureau Veritas werd geaudit, werd op twee punten teruggestuurd. Wat we van beide audits leerden, zit nu in Snellio.
+      Twee audits van de afgelopen weken laten zien dat het anders kan. Bij mijn eigen BRL 100-audit kwam ik er zonder tekortkomingen doorheen. Een collega-installateur die bij een andere certificerende instelling werd geaudit, werd op twee punten teruggestuurd. Wat we van beide audits leerden, zit nu in Snellio.
 
       ## De auditmap: de voorbereidingslijst van de auditor, elke dag bijgewerkt
 
       ![Auditmap in Snellio met punten in groen, oranje en rood, met voorbeeldgegevens](/blog/brl-100-audit/auditmap-demo.png)
 
-      Voor een audit stuurt je certificerende instelling een voorbereidingslijst: dit wil de auditor zien. In Snellio is die lijst een checklist, de auditmap. Snellio vult zelf in wat het uit je registratie kan halen. Wat niet uit je registratie komt, zoals het verslag van je interne audit, upload je bij Bedrijfsdocumenten.
+      Voor een audit stuurt je certificerende instelling een voorbereidingslijst: dit wil de auditor zien. In Snellio is die lijst een checklist, de auditmap. Snellio vult zelf in wat het uit je registratie kan halen. Wat niet uit je registratie komt, zoals je KvK-uittreksel, upload je bij Bedrijfsdocumenten. Het verslag van je interne audit maakt Snellio zelf: met de knop Interne audit afronden op de auditmap leg je per punt de bevinding, de maatregel en de streefdatum vast, en je ondertekent het verslag digitaal. Het verslag komt als PDF.
 
       **Zo werkt hij**
 
@@ -193,7 +193,7 @@ const ALLE_POSTS: Post[] = [
 
       Voor installaties die op lekkage gecontroleerd moeten worden (art. 5 lid 1 van Verordening (EU) 2024/573) houdt de exploitant een register bij (art. 7). BRL 100 vraagt van jou een registratie van elke handeling, per circuit, met aantoonbaar een kopie voor de eigenaar (§2.5.2). Het logboek uit Snellio is die kopie.
 
-      De F-gassenbalans maakt Snellio per kalenderjaar, in kilogram en in CO2-equivalent (§3.3). Pomp je een installatie af en vul je hetzelfde gas terug, kies dan bij koudemiddel toevoegen "hergebruikt en bijgevuld". De balans telt dan alleen wat er netto bij kwam, in plaats van alles als teruggewonnen en opnieuw gevuld. Dat punt kwam uit mijn eigen Kiwa-audit. Daarnaast houdt Snellio per cilinder een flessenkaart bij, in- en uitgaand.
+      De F-gassenbalans maakt Snellio per kalenderjaar, in kilogram en in CO2-equivalent (§3.3). Pomp je een installatie af en vul je hetzelfde gas terug, kies dan bij koudemiddel toevoegen "hergebruikt en bijgevuld". De balans telt dan alleen wat er netto bij kwam, in plaats van alles als teruggewonnen en opnieuw gevuld. Dat punt kwam uit mijn eigen BRL 100-audit. Daarnaast houdt Snellio per cilinder een flessenkaart bij, in- en uitgaand.
 
       **Wat het je oplevert:** vraagt een klant of de auditor om het logboek van één installatie, dan heb je het in een paar klikken, compleet en op volgorde.
 
@@ -209,11 +209,11 @@ const ALLE_POSTS: Post[] = [
 
       Werk je nu met papier, Excel of een ander pakket? Dit is een haalbaar plan voor je eerste week.
 
-      **Dag 1: je bedrijf en je gegevens.** Vul je bedrijfsgegevens in met je certificaatnummers: BRL 100, BRL 200 en, als je die hebt, B1. Je bestaande klanten, locaties, werkorders en installaties neem je mee via CSV-import of via de API.
+      **Dag 1: je bedrijf en je gegevens.** Vul je bedrijfsgegevens in met je certificaatnummers: BRL 100, BRL 200 en, als je die hebt, B1. Klanten, locaties en contactpersonen importeer je zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over.
 
       **Dag 2: monteurs en meetmiddelen.** Leg je monteurs vast met hun persoonscertificaat en F-gascategorie. Voeg je meetmiddelen toe met aankoopfactuur en kalibratiedatum.
 
-      **Dag 3: bedrijfsdocumenten.** Upload je KvK-uittreksel, de verklaring dienstverband van je monteurs en, als je die hebt, het verslag van je laatste interne audit.
+      **Dag 3: bedrijfsdocumenten.** Upload je KvK-uittreksel en de verklaring dienstverband van je monteurs. Je volgende interne audit rond je af op de auditmap.
 
       **Dag 4: het handboek.** Loop het handboek door, vul de rollen in, zet de eerste versie vast en laat de directie de beleidsverklaring ondertekenen.
 

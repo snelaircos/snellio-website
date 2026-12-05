@@ -109,7 +109,7 @@ const integraties = ['Mollie', 'Moneybird', 'Exact Online', 'WeFact', 'Google Ca
 const founderBadges = ['Snel Airco’s', 'STEK', 'BRL 100', 'Sinds 2017']
 
 const faqs = [
-  { question: 'Kan ik mijn data exporteren?',           answer: 'Ja, alles via CSV en PDF. Je data is van jou.' },
+  { question: 'Kan ik mijn data exporteren?',           answer: 'Ja. Als PDF, Excel en CSV, de auditmap als ZIP, en een volledige back-up als ZIP met al je gegevens in CSV en JSON. Je data is van jou.' },
   { question: 'Hoe lang is de trial?',                  answer: `Probeer ${TRIAL_DAGEN} dagen gratis met alle functies, zonder creditcard of betaalgegevens. Tijdens de proefperiode kies je in Snellio het abonnement dat bij je bedrijf past, vanaf ${fmtEuro(vanaf)} per maand ${BTW.short}, en of je per maand of per jaar betaalt via iDEAL of automatische incasso. Niets loopt stilzwijgend door.` },
   { question: HANDBOEK.faq.question,                  answer: HANDBOEK.faq.answer },
   { question: 'Wat als ik wil opzeggen?',               answer: 'Eén klik in je dashboard. Geen opzegtermijn na de eerste maand.' },

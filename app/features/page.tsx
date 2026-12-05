@@ -81,7 +81,7 @@ const details = [
     items: [
       'Werkregistratie per installatie en per circuit, zoals BRL 100 §2.5.2 vraagt',
       'Kopie van de werkregistratie voor de eigenaar of exploitant, digitaal',
-      'Export per installatie en per periode (csv en pdf) voor de auditor',
+      'Export als PDF, Excel en CSV, de auditmap als ZIP voor de auditor',
       'BRL 200-nummer van je monteurs in de monteursinstellingen',
       'Digitale handtekening inclusief klantbevestiging',
     ],
