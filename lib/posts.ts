@@ -248,7 +248,7 @@ const ALLE_POSTS: Post[] = [
     category:    'Praktijk',
     date:        '7 september 2026',
     dateISO:     '2026-09-07',
-    dateModifiedISO: '2026-09-16',
+    dateModifiedISO: '2026-12-05',
     readTime:    '6 min',
     schemaType:  'Article',
     tags:        ['werkbon app', 'f-gassen registratie', 'planning installateur', 'airco monteur software', 'whatsapp aanvragen', 'koudemiddel registratie'],
@@ -273,7 +273,7 @@ const ALLE_POSTS: Post[] = [
       { question: 'Moet ik een creditcard of incassomachtiging afgeven om te proberen?',
         answer:   'Nee. De proefperiode van 14 dagen vraagt geen betaalgegevens. Na afloop kies je zelf: per maand of per jaar, via iDEAL-factuur of automatische incasso.' },
       { question: 'Kan ik mijn bestaande klanten en installaties importeren?',
-        answer:   'Ja, via een import of via de API. Neem contact op als je hulp wilt bij de overstap.' },
+        answer:   'Ja. Klanten, locaties en contactpersonen importeer je zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over. Neem contact op als je hulp wilt bij de overstap.' },
     ],
     content:     `
       De zomer van 2026 was de drukste die ik als monteur heb gedraaid. Meer aanvragen dan ooit, dagen met drie klussen achter elkaar, en 's avonds nog plannen voor de volgende dag. Andere jaren betekende dat: keukentafel, iPad, en tot laat werkbonnen en facturen bijwerken. Dit jaar niet. Ik heb de hele zomer met Snellio gewerkt, de software die ik zelf heb gebouwd omdat ik het als monteur zat was om tweemaal hetzelfde in te typen. Dit is hoe dat in de praktijk ging.
