@@ -78,6 +78,13 @@ const nextConfig = {
         destination: '/brl-100-versie-3',
         statusCode:  301,
       },
+      // Blog "BRL 100 uitgelegd" (15-01-2025) samengevoegd met de pagina
+      // over BRL 100, besluit Rudy 5-12-2026. Niets van de tekst overgenomen.
+      {
+        source:      '/blog/brl100-uitgelegd',
+        destination: '/brl-100-software',
+        statusCode:  301,
+      },
     ]
   },
 }

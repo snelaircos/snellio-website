@@ -8,6 +8,8 @@
 //
 // In productie later te vervangen door CMS of MDX.
 
+import { TRIAL_DAGEN } from './constants'
+
 export interface Post {
   slug:        string
   title:       string
@@ -19,12 +21,15 @@ export interface Post {
   // BlogPosting.dateModified, og:article:modified_time, de sitemap en de
   // zichtbare regel "Bijgewerkt op". Zonder valt dateISO in.
   dateModifiedISO?: string
-  readTime:    string
+  // Leestijd staat er niet in: die rekent leestijd() uit het aantal woorden.
   content:     string
-  // Optionele header-afbeelding: getoond boven het artikel en gebruikt
-  // als OG-image + schema.org-image in plaats van de sitewide OG.
-  // showAsHeader:false = alleen OG/schema, niet bovenaan tonen (bv. als
-  // dezelfde afbeelding al inline in de tekst staat).
+  // Optionele header-afbeelding: getoond boven het artikel, op de blogkaart
+  // en gebruikt als OG-image + schema.org-image. Zolang het bestand niet in
+  // /public staat, valt alles terug op icoon en tint van de categorie en een
+  // gegenereerd og:image (lib/publicFiles.ts, app/og/blog). width/height
+  // worden bij het renderen uit het bestand gelezen.
+  // showAsHeader:false = niet bovenaan tonen (bv. als dezelfde afbeelding al
+  // inline in de tekst staat).
   image?: {
     src:      string
     alt:      string
@@ -71,9 +76,19 @@ const ALLE_POSTS: Post[] = [
     date:        '7 november 2026',
     dateISO:     '2026-11-07',
     dateModifiedISO: '2026-12-05',
-    readTime:    '9 min',
     schemaType:  'Article',
     tags:        ['brl 100 audit', 'transitie-audit', 'brl 100 versie 3.0', 'auditmap', 'f-gassen registratie', 'kwaliteitshandboek'],
+    // TODO(Rudy): auditmap-demo.png (zie boven). Zodra het bestand er staat,
+    // is het de afbeelding op de blogkaart en het og:image; tot dan icoon en
+    // tint van Regelgeving en een gegenereerd og:image. Staat al inline in de
+    // tekst, dus niet als header.
+    image: {
+      src:    '/blog/brl-100-audit/auditmap-demo.png',
+      alt:    'Auditmap in Snellio met punten in groen, oranje en rood, met voorbeeldgegevens',
+      width:  1600,
+      height: 900,
+      showAsHeader: false,
+    },
     author: {
       name: 'Rudy Snel',
       bio:  "Rudy Snel is BRL 100 en STEK gecertificeerd airco- en warmtepompmonteur (Snel Airco's) en bouwer van Snellio. Hij gebruikt Snellio dagelijks in zijn eigen bedrijf.",
@@ -249,7 +264,6 @@ const ALLE_POSTS: Post[] = [
     date:        '7 september 2026',
     dateISO:     '2026-09-07',
     dateModifiedISO: '2026-12-05',
-    readTime:    '6 min',
     schemaType:  'Article',
     tags:        ['werkbon app', 'f-gassen registratie', 'planning installateur', 'airco monteur software', 'whatsapp aanvragen', 'koudemiddel registratie'],
     author: {
@@ -347,7 +361,6 @@ const ALLE_POSTS: Post[] = [
     date:        '20 juli 2026',
     dateISO:     '2026-07-20',
     dateModifiedISO: '2026-09-16',
-    readTime:    '4 min',
     image: {
       src:     '/kenplaat-voorbeeld.png',
       alt:     'Kenplaat van een koelinstallatie geprint vanuit Snellio, met de velden uit art. 12 van Verordening (EU) 2024/573 (koudemiddel, GWP, nominale vulling, CO₂-equivalent) en een QR-code naar het digitale logboek',
@@ -405,150 +418,134 @@ const ALLE_POSTS: Post[] = [
       [gratis proefperiode van 14 dagen](/registreren).
     `,
   },
-  {
-    slug:        'brl100-uitgelegd',
-    title:       'BRL 100 uitgelegd: wat moet u registreren per werkorder?',
-    description: 'Een praktische gids over BRL 100-eisen en hoe Snellio dit automatiseert voor HVAC-installateurs.',
-    category:    'Regelgeving',
-    date:        '15 januari 2025',
-    dateISO:     '2025-01-15',
-    dateModifiedISO: '2026-09-16',
-    readTime:    '5 min',
-    content:     `
-      De BRL 100-certificering stelt eisen aan de registratie van alle koeltechnische handelingen.
-      Voor iedere werkorder waarbij u koudemiddelen aanraakt, bent u verplicht bepaalde gegevens vast te leggen.
-
-      **Wat moet u registreren?**
-
-      Per werkorder dient u minimaal vast te leggen (BRL 100 §2.5.2):
-      - Type installatie en koudemiddel
-      - Bij wie en wanneer: onderneming en persoon met certificaatnummer (art. 7 lid 1 onder e)
-      - Begin- en eindmetingen (druk en temperatuur)
-      - Lektest resultaat
-      - Vacuümwaarden en standtijd
-      - Hoeveelheid koudemiddel bijgevuld of afgetapt
-      - Handtekening installateur en klant
-
-      **Hoe Snellio dit oplost**
-
-      Snellio legt elke koeltechnische handeling die u op de werkbon invult vast als werkregistratie per installatie en
-      per circuit, zoals BRL 100 §2.5.2 vraagt, en zet de koudemiddelboeking in de F-gassenbalans. U hoeft niets over te
-      nemen. Wat de auditor precies toetst, staat in
-      [BRL 100: wat de auditor van je administratie vraagt](/brl-100-software). Lees meer over de
-      [digitale werkbon-software](/werkbon-software) of bekijk hoe de [F-gassen registratie](/f-gassen-registratie)
-      hierop aansluit.
-    `,
-  },
+  // Herschreven 5-12-2026 (akkoord Rudy op de inventaris): je-vorm, wet- en
+  // regelgeving alleen uit docs/seo-geo/01-juridische-basis.md (§1, §2, §3,
+  // §7), Snellio-claims uit 02-feature-factcheck.md (rijen 13, 14, 19, 52,
+  // 67, 78, 79). Geen "drie pijlers", geen marktverboden uit bijlage IV en
+  // geen uitbreiding van de certificeringsplicht door de verordening: niet
+  // in 01.
   {
     slug:        'f-gas-verordening-2024',
-    title:       'EU F-gas verordening 2024/573: wat verandert er voor u?',
-    description: 'De nieuwe Europese F-gassenverordening (EU) 2024/573 vervangt 517/2014. Een praktisch overzicht van de belangrijkste wijzigingen, GWP-verboden en certificeringseisen voor koeltechnisch installateurs.',
+    title:       'EU F-gasverordening 2024/573: wat verandert er voor jou?',
+    description: 'Wat Verordening (EU) 2024/573 voor jou als installateur betekent: bijvulverboden per apparaattype, het logboek uit art. 7 en de overgang naar BRL 100 v3.0.',
     category:    'Regelgeving',
     date:        '8 januari 2025',
     dateISO:     '2025-01-08',
-    dateModifiedISO: '2026-09-16',
-    readTime:    '7 min',
+    dateModifiedISO: '2026-12-05',
+    // TODO(Rudy): screenshot van de F-gassenbalans (of de flessenkaart) uit
+    // het demo-account, liggend, zonder klant- of tenantnamen, als
+    // /public/blog/f-gas-verordening/f-gassenbalans.png. Tot het bestand er
+    // staat: icoon en tint van Regelgeving en een gegenereerd og:image.
+    image: {
+      src:    '/blog/f-gas-verordening/f-gassenbalans.png',
+      alt:    'F-gassenbalans per koudemiddel in Snellio, in kilogram en CO2-equivalent, met voorbeeldgegevens',
+      width:  1600,
+      height: 900,
+    },
     content:     `
-      Op 11 maart 2024 is de nieuwe Europese F-gassenverordening (EU) 2024/573 in werking getreden. Deze verordening
-      vervangt de oude verordening (EU) 517/2014 en scherpt de eisen voor het werken met gefluoreerde broeikasgassen
-      flink aan. Voor koeltechnisch installateurs verandert er de komende jaren veel, zowel op het gebied van toegestane
-      koudemiddelen als op het gebied van certificering.
+      Verordening (EU) 2024/573 geldt sinds 11 maart 2024 en vervangt Verordening (EU) 517/2014. Voor jou als installateur tellen vooral de bijvulverboden voor F-gassen met een hoog GWP en het logboek per installatie uit art. 7. Daarnaast geldt voor de certificering van je bedrijf sinds 31 augustus 2026 BRL 100 versie 3.0.
 
-      **Drie grote lijnen**
+      ## Bijvulverboden per type apparatuur (art. 13)
 
-      De verordening rust op drie pijlers:
-      - Het in stappen versneld terugbrengen van de hoeveelheid F-gassen die op de Europese markt mag worden gebracht (HFK-quota).
-      - Een reeks verboden op het op de markt brengen van producten en apparatuur die F-gassen met een hoog GWP bevatten.
-      - Installaties lekdicht bouwen en houden, met sluitende registratie van alle handelingen.
+      Art. 13 verbiedt F-gassen met een hoog GWP bij onderhoud en service. Vanaf wanneer, hangt af van het type apparatuur:
+      - Koelapparatuur: sinds 1 januari 2025 gebruik je geen F-gas met een GWP van 2 500 of meer voor onderhoud of service. Geregenereerd of gerecycled gas met zo'n GWP mag nog tot 1 januari 2030, onder voorwaarden.
+      - Airco's en warmtepompen: hetzelfde verbod sinds 1 januari 2026. Geregenereerd of gerecycled gas mag hier nog tot 1 januari 2032, onder dezelfde voorwaarden.
+      - Stationaire koelapparatuur, behalve chillers: vanaf 1 januari 2032 ook geen F-gas met een GWP van 750 of meer voor onderhoud of service. Geregenereerd of gerecycled gas blijft toegestaan, onder dezelfde voorwaarden.
 
-      **Bijvulverboden per type apparatuur (art. 13)**
+      ## Het logboek per installatie (art. 7)
 
-      - Koelapparatuur: sinds 1 januari 2025 mag u geen F-gas met een GWP van 2 500 of meer meer gebruiken voor onderhoud
-        of service. Geregenereerd of gerecycled gas met zo'n GWP mag nog tot 1 januari 2030, onder voorwaarden.
-      - Airco's en warmtepompen: hetzelfde verbod sinds 1 januari 2026, met de uitzondering voor geregenereerd of
-        gerecycled gas tot 1 januari 2032.
-      - Stationaire koelapparatuur, behalve chillers: vanaf 1 januari 2032 ook geen F-gas met een GWP van 750 of meer
-        voor onderhoud of service; geregenereerd of gerecycled gas blijft toegestaan.
-      - Voor nieuwe apparatuur gelden aparte marktverboden met lagere GWP-grenzen (bijlage IV); die staan niet in dit
-        artikel.
+      Art. 7 verplicht de exploitant tot een register per apparaat. Dat geldt alleen voor apparatuur die volgens art. 5 op lekkage gecontroleerd moet worden: vanaf 5 ton CO2-equivalent aan F-gassen, of vanaf 1 kg aan de gassen uit bijlage II deel 1 (HFO's). Voor hermetisch gesloten apparatuur gelden uitzonderingen.
 
-      **Certificering uitgebreid naar natuurlijke koudemiddelen**
+      Voor zo'n installatie moet je kunnen laten zien welk gas erin zit en hoeveel, wat er bij onderhoud of na een lekkage is bijgevuld of teruggewonnen, wie het werk deed met welk certificaatnummer, en de datums en resultaten van lekcontroles en reparaties. De exploitant bewaart het register ten minste vijf jaar. Jij bewaart als uitvoerende onderneming ook vijf jaar een kopie.
 
-      Een van de belangrijkste wijzigingen voor monteurs: de certificeringsplicht geldt niet langer alleen voor F-gassen,
-      maar ook voor natuurlijke alternatieven zoals koolwaterstoffen (propaan, isobutaan), CO₂ en ammoniak. In Nederland
-      is dat uitgewerkt in BRL 100 versie 3.0, met deelgebied I voor F-gassen en koolwaterstoffen, II voor CO₂ en III
-      voor ammoniak, formeel in werking sinds 31 augustus 2026.
+      Onder de drempel is er geen wettelijk register. De werkregistratie uit BRL 100 §2.5.2 geldt wel voor elke handeling. Wat er in het logboek hoort en voor welke installaties het verplicht is, lees je bij [F-gassen registratie](/f-gassen-registratie).
 
-      **Wat betekent dit concreet voor uw administratie?**
+      ## R290 is geen F-gas
 
-      De verplichting om elke handeling met koudemiddelen nauwkeurig vast te leggen wordt belangrijker dan ooit. Bij een
-      inspectie moet u per installatie kunnen aantonen welk koudemiddel is gebruikt, hoeveel is bijgevuld of afgetapt,
-      wanneer de laatste lektest is uitgevoerd en met welk resultaat. Een onvolledig of verouderd logboek is een reëel risico.
+      Propaan (R290) is geen F-gas. Art. 5 en 7 gelden er dus niet voor. Voor je certificering telt R290 wel mee: BRL 100 versie 3.0 neemt koolwaterstoffen op in deelgebied I, en de werkregistratie per handeling geldt ook hier. Bij brandbare koudemiddelen vraagt BRL 100 versie 3.0 bovendien om een taakrisicoanalyse en om het raadplegen van het explosieveiligheidsdocument van de exploitant.
 
-      **Hoe Snellio u helpt**
+      ## BRL 100 versie 3.0 en de transitie-audit
 
-      Snellio houdt automatisch de koudemiddelbalans per installatie en per fles bij, signaleert verlopende ijkdata van
-      lekdetectoren en registreert elke F-gas handeling direct vanuit de werkbon. De F-gassenbalans en het logboek per
-      installatie zijn actueel en exporteerbaar, zodat u bij een audit het register uit art. 7 en de werkregistratie uit
-      BRL 100 kunt tonen. Bekijk de mogelijkheden op de pagina over
-      [F-gassen registratie](/f-gassen-registratie).
+      De eisen voor de certificering van je bedrijf staan in BRL 100. Versie 3.0 is op 5 december 2025 vastgesteld en geldt formeel sinds 31 augustus 2026. Die versie neemt naast F-gassen ook natuurlijke koudemiddelen mee: deelgebied I voor F-gassen en koolwaterstoffen, II voor CO2 en III voor ammoniak. Verder scherpt 3.0 de veiligheidseisen aan. De eisen aan je registraties bestonden al. Zo vraagt BRL 100 §3.3 een jaarlijkse F-gassenbalans per type F-gas, in kilogram en CO2-equivalent.
+      - Vanaf 1 september 2026 is je eerstvolgende reguliere audit de transitie-audit. Er komt geen extra audit bij; je bestaande cyclus loopt door.
+      - Versie 2.0 vervalt op 31 augustus 2028. Certificaten onder 2.0 zijn tot uiterlijk die datum geldig.
 
-      Let op: dit artikel is een praktische samenvatting en geen juridisch advies. Raadpleeg voor uw specifieke situatie
-      altijd de officiële verordeningstekst of uw certificerende instantie.
+      Wat er met versie 3.0 verandert, lees je op [BRL 100 versie 3.0](/brl-100-versie-3). Hoe je de transitie-audit voorbereidt, staat in [BRL 100 v3.0-audit voorbereiden](/blog/brl-100-audit-voorbereiden).
+
+      ## Wat Snellio hierbij doet
+
+      In Snellio registreer je elke F-gashandeling vanuit de werkbon. Daaruit volgen:
+      - een F-gassenbalans per kalenderjaar en per koudemiddel, in kilogram en CO2-equivalent;
+      - per cilinder een flessenkaart, in- en uitgaand, als PDF;
+      - een logboek per installatie, als PDF per installatie of als bundel per adres.
+
+      Voor je lekdetector krijg je een melding in het dashboard vóór de ijkdatum verloopt. De balans exporteer je als PDF, Excel of CSV, het logboek als PDF. Zo laat je bij een audit het register uit art. 7 en de werkregistratie uit BRL 100 zien. Bekijk hoe dat werkt bij [F-gassen registratie](/f-gassen-registratie).
+
+      Dit artikel is een praktische samenvatting en geen juridisch advies. Lees voor je eigen situatie de verordening zelf, of vraag het je certificerende instelling.
+
+      ## Bronnen
+
+      - [Verordening (EU) 2024/573, Nederlandse tekst (EUR-Lex)](https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R0573): art. 5, 7 en 13
+      - [BRL 100 versie 3.0, Rijkswaterstaat, 5 december 2025 (pdf via IPLO)](https://iplo.nl/publish/pages/228185/2025-12-05-brl100-versie-3-0-beveiligd-en-printbaar.pdf): deelgebieden, §2.5.2 en §3.3
+      - [IPLO, Toelichting overgangsregeling BRL 100 v3.0](https://iplo.nl/thema/lucht/ozon-en-f-gassen/certificering/eisen-ondernemingen-installatiebedrijven/toelichting-overgangsregeling-brl-100-v3-0/)
     `,
   },
+  // Herschreven 5-12-2026 (akkoord Rudy op de inventaris): gericht op de
+  // overstap van papier naar digitaal, één link naar /werkbon-software.
+  // Gecontroleerd in snellio-app main ec04f5e: geen logo op de werkbon-PDF
+  // (lib/pdf.ts pdfHeader), geen materialenveld (alleen vrije tekst in de
+  // notities), foto's alleen als bijlage bij de werkorder. Zie de rijen van
+  // 5-12-2026 in 02-feature-factcheck.md.
   {
     slug:        'digitale-werkbon-voordelen',
-    title:       '5 redenen waarom een digitale werkbon uw bedrijf efficiënter maakt',
-    description: 'Van snellere facturatie tot minder papierwerk. We lichten toe wat een digitale werkbon concreet oplevert voor installateurs in de koeltechniek en HVAC.',
+    title:       'Van papieren naar digitale werkbon: 5 dingen die je merkt na de overstap',
+    metaTitle:   'Van papieren naar digitale werkbon: 5 dingen die je merkt | Snellio',
+    description: 'Van papieren naar digitale werkbonnen? Dit merk je als installateur: de klant tekent op locatie, de factuur volgt uit de werkorder en het logboek is bij.',
     category:    'Efficiëntie',
     date:        '20 december 2024',
     dateISO:     '2024-12-20',
-    dateModifiedISO: '2026-09-16',
-    readTime:    '4 min',
+    dateModifiedISO: '2026-12-05',
+    // Liggende uitsnede (1200×630) van /werkbon-voorbeeld.png: alleen de kop,
+    // klant en installatie, zonder de bedragen uit de notities.
+    image: {
+      src:     '/blog/digitale-werkbon/werkbon-uitsnede.png',
+      alt:     'Bovenkant van een werkbon-PDF uit Snellio met BRL 100-nummer, klant en installatie met koudemiddel en vulling',
+      caption: 'Uitsnede van een werkbon-PDF uit Snellio. Screenshot: 16 september 2026.',
+      width:   1200,
+      height:  630,
+    },
     content:     `
-      Veel installatiebedrijven werken nog met papieren werkbonnen of losse Word-documenten. Dat voelt vertrouwd, maar
-      het kost onzichtbaar veel tijd: bonnen raken kwijt, handschriften zijn onleesbaar, en tussen het afronden van de
-      klus en het versturen van de factuur zitten soms weken. Een digitale werkbon lost precies die knelpunten op.
-      Dit zijn de vijf grootste voordelen voor installateurs.
+      Met een digitale werkbon is de klus af zodra de klant op locatie tekent. De klant krijgt per handeling een PDF per e-mail, de factuur maak je vanaf de werkorder en de koeltechnische handelingen staan meteen in het logboek van de installatie. Dit zijn vijf dingen die je merkt als je overstapt van papier.
 
-      **1. De klant tekent ter plaatse, de werkbon is direct compleet**
+      ## 1. De klant tekent op locatie, de bon is meteen af
 
-      Met een digitale werkbon rondt de monteur de klus af op locatie: werkzaamheden, gebruikte materialen, foto's en de
-      handtekening van de klant staan er meteen op. Geen bon meer die eerst mee terug naar kantoor moet, geen discussie
-      achteraf over wat er is afgesproken. De klant ontvangt direct een nette PDF per e-mail.
+      Een papieren bon gaat eerst mee terug naar kantoor. Daar wordt hij overgetypt, of hij raakt kwijt. Met een digitale werkbon rondt de monteur de klus af bij de klant: de handelingen staan erin en de klant tekent op het scherm. Naam, datum en tijdstip van de ondertekening worden vastgelegd. Na het tekenen ontvangt de klant per handeling een PDF per e-mail.
 
-      **2. Factureren op de dag van de klus in plaats van weken later**
+      ## 2. De factuur volgt uit de werkorder
 
-      Omdat de werkbon digitaal en compleet is, kan er direct een factuur van worden gemaakt. Bedrijven die overstappen
-      op een digitale werkbon zien hun betaaltermijn fors korter worden: de factuur is de deur uit terwijl de klus nog
-      vers in het geheugen zit. In Snellio maakt u met één klik een factuur vanuit de werkbon, inclusief iDEAL-betaallink.
+      Op papier zit er vaak tijd tussen de klus en de factuur. In Snellio maak je de factuur vanaf de werkorder. Die gaat per e-mail met een betaallink via Mollie; de klant betaalt met iDEAL of Wero.
 
-      **3. BRL 100 en F-gassen registratie zonder dubbel werk**
+      ## 3. BRL 100 en F-gassen zonder dubbel werk
 
-      Voor koeltechnisch installateurs is dit misschien wel het grootste voordeel: de gegevens die u toch al op de
-      werkbon vastlegt (metingen, lektest, koudemiddel bijgevuld of afgetapt) vormen automatisch de werkregistratie die
-      BRL 100 vraagt en het logboek per installatie. Geen aparte administratie meer die u 's avonds moet bijwerken. Lees hoe
-      dat werkt bij de [F-gassen registratie](/f-gassen-registratie).
+      De metingen, de lektest en het koudemiddel dat je bijvult of aftapt, vul je toch al in op de werkbon. In Snellio vormen die gegevens de werkregistratie die BRL 100 vraagt en het logboek per installatie. Je hoeft 's avonds niets over te nemen. Hoe dat werkt, lees je bij [F-gassen registratie](/f-gassen-registratie).
 
-      **4. Alle historie per klant en per installatie terugvindbaar**
+      ## 4. Historie per klant en per installatie
 
-      Een papieren bon verdwijnt in een ordner. Een digitale werkbon hangt aan de klant én aan de installatie. Komt er
-      een storing binnen, dan ziet u in seconden welke monteur er vorig jaar is geweest, wat er toen is gedaan en welk
-      koudemiddel erin zit. Dat scheelt telefoontjes, zoekwerk en onnodige ritten.
+      Een papieren bon verdwijnt in een ordner. Een digitale werkbon hangt aan de klant en aan de installatie. Komt er een storing binnen, dan zie je wie er de vorige keer was, wat er is gedaan en welk koudemiddel erin zit. Foto's en documenten voeg je als bijlage toe aan de werkorder.
 
-      **5. Minder fouten, professioneler naar de klant**
+      ## 5. Minder vergeten bij drukbeproeving en vacumeren
 
-      Verplichte velden voorkomen dat een monteur iets vergeet in te vullen. De klant krijgt een verzorgde PDF met uw
-      logo in plaats van een doorslag met koffievlek. Kleine dingen, maar samen bepalen ze hoe professioneel uw bedrijf
-      overkomt, zeker bij zakelijke opdrachtgevers en beheerders.
+      Op papier blijft een veld makkelijk leeg. In Snellio is bij een drukproef de hoge druk verplicht, en bij vacumeren de einddruk en de standtijd. Zonder die waarden kan de bon niet getekend worden. Lege of nulwaarden tellen niet.
 
-      **Overstappen is kleiner dan u denkt**
+      ## De overstap
 
-      De overstap van papier naar digitaal klinkt als een project, maar in de praktijk staat een bedrijf met een paar
-      monteurs binnen een middag ingericht. Bekijk de [werkbon-software van Snellio](/werkbon-software), de
-      [planning voor monteurs](/planningssoftware-monteurs) die erop aansluit, of probeer het gewoon
-      [14 dagen gratis](/registreren) met uw eigen klanten en werkorders.
+      Je begint met je klanten en installaties. Klanten, locaties en contactpersonen importeer je zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over.
+
+      [Bekijk hoe de werkbon app van Snellio werkt](/werkbon-software), of probeer Snellio ${TRIAL_DAGEN} dagen gratis met een [proefperiode](/registreren).
+
+      ## Bronnen
+
+      - [BRL 100 versie 3.0, Rijkswaterstaat, 5 december 2025 (pdf via IPLO)](https://iplo.nl/publish/pages/228185/2025-12-05-brl100-versie-3-0-beveiligd-en-printbaar.pdf): §2.5.2 (werkregistratie per handeling)
     `,
   },
 ]
@@ -559,4 +556,24 @@ export const POSTS: Post[] = ALLE_POSTS.filter(p => !p.draft || process.env.NODE
 
 export function getPost(slug: string): Post | undefined {
   return POSTS.find(p => p.slug === slug)
+}
+
+// Leestijd uit het aantal woorden van de tekst: 220 woorden per minuut,
+// afgerond op hele minuten, minimaal 1. Afbeeldingsregels, link-URL's en
+// losse opmaaktekens (##, -, **) tellen niet mee; de FAQ ook niet.
+const WOORDEN_PER_MINUUT = 220
+
+export function woordenAantal(content: string): number {
+  return content
+    .split('\n')
+    .filter(regel => !/^\s*!\[[^\]]*\]\([^)]*\)\s*$/.test(regel))
+    .join(' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .split(/\s+/)
+    .filter(woord => /[\p{L}\p{N}]/u.test(woord))
+    .length
+}
+
+export function leestijd(post: Pick<Post, 'content'>): string {
+  return `${Math.max(1, Math.round(woordenAantal(post.content) / WOORDEN_PER_MINUUT))} min`
 }

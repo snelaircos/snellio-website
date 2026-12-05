@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { existsSync, openSync, readSync, closeSync } from 'fs'
-import path from 'path'
 import { notFound } from 'next/navigation'
 import { buildMetadata }  from '@/lib/metadata'
-import { POSTS, getPost } from '@/lib/posts'
+import { POSTS, getPost, leestijd } from '@/lib/posts'
+import { bestaandBeeld, ogBeeldPad, publicFileExists, pngSize } from '@/lib/publicFiles'
 import { articleSchema, breadcrumbSchema, faqSchema, personSchema, PERSON_NAME, PERSON_PATH } from '@/lib/schemas'
 import JsonLd    from '@/components/seo/JsonLd'
 import Container from '@/components/ui/Container'
@@ -26,24 +25,9 @@ export function generateStaticParams() {
 export const dynamicParams = false
 
 // Afbeeldingen die (nog) niet in /public staan worden niet gerenderd en niet
-// als OG-image opgegeven: geen kapotte <img>, geen placeholder. Pagina's zijn
-// statisch, dus na het toevoegen van bestanden is een nieuwe build nodig.
-function publicFileExists(src: string): boolean {
-  return existsSync(path.join(process.cwd(), 'public', src))
-}
-
-// Afmetingen uit de PNG-header (IHDR), voor width/height op de <img> (geen
-// layout-shift) en om staande telefoon-screenshots smaller te tonen.
-function pngSize(src: string): { width: number; height: number } | null {
-  try {
-    const fd = openSync(path.join(process.cwd(), 'public', src), 'r')
-    const buf = Buffer.alloc(24)
-    readSync(fd, buf, 0, 24, 0)
-    closeSync(fd)
-    if (buf.toString('ascii', 1, 4) !== 'PNG') return null
-    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) }
-  } catch { return null }
-}
+// als OG-image opgegeven: geen kapotte <img>, geen placeholder. Zonder eigen
+// afbeelding krijgt de post een gegenereerd og:image (app/og/blog/[slug]).
+// Helpers in lib/publicFiles.ts.
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost(params.slug)
@@ -52,9 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title:       post.metaTitle ?? post.title,
     description: post.description,
     path:        `/blog/${params.slug}`,
-    // Eigen header-afbeelding als OG-image; zonder valt de sitewide
-    // opengraph-image file-conventie automatisch in.
-    ...(post.image && publicFileExists(post.image.src) ? { image: post.image.src } : {}),
+    // Eigen afbeelding als OG-image; zonder een gegenereerde kaart met titel
+    // en categorie (1200×630).
+    image:       bestaandBeeld(post)?.src ?? ogBeeldPad(post.slug),
   })
   // Artikel-specifieke Open Graph: type article + publicatiedatum.
   return {
@@ -155,11 +139,12 @@ export default function BlogPost({ params }: Props) {
   if (!post) notFound()
 
   const authorName = post.author?.name ?? 'Rudy Snel'
-  const showHeaderImage = !!post.image && post.image.showAsHeader !== false && publicFileExists(post.image.src)
+  const beeld = bestaandBeeld(post)
+  const showHeaderImage = !!beeld && beeld.showAsHeader !== false
 
   return (
     <>
-      <JsonLd schema={articleSchema({ ...post, image: post.image && publicFileExists(post.image.src) ? post.image : undefined })} />
+      <JsonLd schema={articleSchema({ ...post, image: beeld ?? { src: ogBeeldPad(post.slug), width: 1200, height: 630 } })} />
       <JsonLd schema={personSchema()} />
       {post.faq && <JsonLd schema={faqSchema(post.faq)} />}
       <JsonLd schema={breadcrumbSchema([
@@ -185,7 +170,7 @@ export default function BlogPost({ params }: Props) {
               {post.category}
             </span>
             <time dateTime={post.dateISO} className="text-sm text-[var(--muted2)]">{post.date}</time>
-            <span className="text-sm text-[var(--muted2)]">· {post.readTime} leestijd</span>
+            <span className="text-sm text-[var(--muted2)]">· {leestijd(post)} leestijd</span>
           </div>
 
           {/* Titel */}
@@ -215,21 +200,21 @@ export default function BlogPost({ params }: Props) {
           </div>
 
           {/* Header-afbeelding (optioneel per post) */}
-          {showHeaderImage && post.image && (
+          {showHeaderImage && beeld && (
             <figure className="mb-10">
               <div className="rounded-xl overflow-hidden bg-white shadow-[0_16px_48px_rgba(15,33,51,.12)] ring-1 ring-[var(--border)]">
                 <Image
-                  src={post.image.src}
-                  alt={post.image.alt}
-                  width={post.image.width}
-                  height={post.image.height}
+                  src={beeld.src}
+                  alt={beeld.alt}
+                  width={beeld.width}
+                  height={beeld.height}
                   className="w-full h-auto block"
                   sizes="(min-width: 768px) 720px, 92vw"
                   priority
                 />
               </div>
-              {post.image.caption && (
-                <figcaption className="text-center text-[var(--muted2)] text-xs mt-3">{post.image.caption}</figcaption>
+              {beeld.caption && (
+                <figcaption className="text-center text-[var(--muted2)] text-xs mt-3">{beeld.caption}</figcaption>
               )}
             </figure>
           )}
