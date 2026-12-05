@@ -28,7 +28,7 @@ Hardgecodeerde prijzen: niet gezien. Offline-FAQ is al gecorrigeerd.
 | "F-gassen, BRL 100 en lekcontrole zit in de kern" | "F-gassenregistratie, BRL 100-werkregistratie en lekcontroletermijnen zitten in de kern" |
 | Doelgroepkaarten met "€10", "€29", "€69", "€129", "tot 25 installaties", "2 monteurs inbegrepen", "5 monteurs inbegrepen" | Uit `PLANS` renderen |
 | "Migratie van je oude systeem is inbegrepen" en "Onze support helpt je gratis met de migratie tijdens de trial" | Alleen laten staan als Rudy dat wil blijven beloven. Anders: "Wij helpen je op weg met de CSV-import." |
-| FAQ "Klantgegevens, locaties en historische werkorders" via CSV | Aanvullen: "klanten, locaties, werkorders en installaties, via CSV-import of via de API" (`02` rij 15 en 27). |
+| FAQ "Klantgegevens, locaties en historische werkorders" via CSV | Aanvullen (bijgewerkt 5-12-2026): "Klanten, locaties en contactpersonen importeer je zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over." (`02`, rijen "Import bestaande installaties" en "Import van installaties"). |
 | "Een uur per dag aan systemen schakelen ... Dat is een vrije dag per week" | Geen bron. Inkorten tot "Elke dag schakelen tussen systemen en gegevens overtikken." |
 | Meta description "alternatief voor Climapulse" | Laten staan tot pagina 6 bestaat; dan 301 volgens `00`. |
 

@@ -198,7 +198,7 @@ Er is geen wet die de inhoud van een werkbon voorschrijft. Voor een koeltechnisc
 
 **Hoe maak ik werkbonnen digitaal?**
 
-Kies een werkbon app, zet je klanten en installaties erin (in Snellio via CSV-import van klanten, locaties, werkorders en installaties) en laat monteurs de bon op telefoon of tablet invullen. Kies een app met vaste velden voor jouw vak: voor koeltechniek zijn dat de meetwaarden van drukbeproeving, vacumeren en lekcontrole en de koudemiddelboeking per fles. Anders staan die straks in vrije tekst en zoekt de auditor ze bij elkaar.
+Kies een werkbon app, zet je klanten en installaties erin en laat monteurs de bon op telefoon of tablet invullen. In Snellio importeer je klanten, locaties en contactpersonen zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over. Kies een app met vaste velden voor jouw vak: voor koeltechniek zijn dat de meetwaarden van drukbeproeving, vacumeren en lekcontrole en de koudemiddelboeking per fles. Anders staan die straks in vrije tekst en zoekt de auditor ze bij elkaar.
 
 **Is een handtekening op het scherm rechtsgeldig?**
 

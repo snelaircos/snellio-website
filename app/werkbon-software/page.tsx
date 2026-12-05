@@ -35,8 +35,9 @@ import { WERKBON_PAGE }             from './meta'
 // - Offline werken staat in 02 als niet beschikbaar: nooit claimen. Wero zit
 //   in de betaallink in de factuurmail, niet op de werkbon (02, rij 22):
 //   "De factuur gaat per e-mail met een betaallink via Mollie; de klant
-//   betaalt met iDEAL of Wero." Import: klanten, locaties, werkorders en
-//   installaties via CSV-import of via de API (02, rij 29).
+//   betaalt met iDEAL of Wero." Import (5-12-2026, 02 rij "Import van installaties"):
+//   klanten, locaties en contactpersonen zelf via CSV; installaties en
+//   werkorders zet Snellio bij de start samen met de klant over. Geen API noemen.
 
 const TITLE       = 'Werkbon app voor installateurs in koeltechniek en airco'
 const DESCRIPTION =
@@ -148,7 +149,7 @@ const faqs = [
   },
   {
     question: 'Hoe maak ik werkbonnen digitaal?',
-    answer:   'Kies een werkbon app, zet je klanten en installaties erin (in Snellio: klanten, locaties, werkorders en installaties, via CSV-import of via de API) en laat monteurs de bon op telefoon of tablet invullen. Kies een app met vaste velden voor jouw vak: voor koeltechniek zijn dat de meetwaarden van drukbeproeving, vacumeren en lekcontrole en de koudemiddelboeking per fles. Anders staan die straks in vrije tekst en zoekt de auditor ze bij elkaar.',
+    answer:   'Kies een werkbon app, zet je klanten en installaties erin en laat monteurs de bon op telefoon of tablet invullen. In Snellio importeer je klanten, locaties en contactpersonen zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over. Kies een app met vaste velden voor jouw vak: voor koeltechniek zijn dat de meetwaarden van drukbeproeving, vacumeren en lekcontrole en de koudemiddelboeking per fles. Anders staan die straks in vrije tekst en zoekt de auditor ze bij elkaar.',
   },
   {
     question: 'Is een handtekening op het scherm rechtsgeldig?',
