@@ -87,7 +87,7 @@ const compliance: { title: string; desc: string; href?: string; linkLabel?: stri
   },
   {
     title: 'Meetmiddelen en klachten',
-    desc:  'Meetmiddelen met kalibratiedatum en aankoopfactuur, een standaardset per monteur en een melding in je dashboard voordat de kalibratie verloopt. Klachten met maatregel en streefdatum.',
+    desc:  'Meetmiddelen met kalibratiedatum en aankoopfactuur, een in te stellen standaardset per monteur en een melding in je dashboard voordat de kalibratie verloopt. Klachten met maatregel en streefdatum.',
   },
   {
     title: 'Data in NL',

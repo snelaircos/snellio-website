@@ -601,8 +601,7 @@ export default function Brl100SoftwarePage() {
             </li>
             <li>Het logboek haal je op als PDF per installatie, of als bundel per adres.</li>
             <li>
-              In het klantportaal ziet de exploitant het logboek ook, tenzij je dat uitzet. Zo is de kopie voor de
-              eigenaar aantoonbaar overgedragen.
+              In het klantportaal ziet de exploitant het logboek ook, tenzij je dat uitzet.
             </li>
             <li>
               De kenplaat print je op je eigen labelprinter, met koudemiddel, GWP, vulling en CO₂-equivalent. De
@@ -666,8 +665,9 @@ export default function Brl100SoftwarePage() {
               werkorder een veiligheidsdossier klaar: een TRA, een werkvergunning waar die nodig is, en een LMRA.
             </li>
             <li>
-              De monteur tekent TRA, werkvergunning en LMRA digitaal. Bij TRA en werkvergunning tekent ook de
-              toezichthouder of vergunningverstrekker. Naam, datum en tijdstip worden vastgelegd.
+              De monteur tekent TRA, werkvergunning en LMRA digitaal. Staat er een leidinggevende in het dossier,
+              dan tekent die de TRA als toezichthouder en de werkvergunning als vergunningverstrekker. Naam, datum
+              en tijdstip worden vastgelegd.
             </li>
             <li>
               In de auditmap is een dossier pas volledig als de TRA ondertekend is en de LMRA getekend is vóór de
@@ -686,8 +686,8 @@ export default function Brl100SoftwarePage() {
               kalibratie-interval per soort meetmiddel.
             </li>
             <li>
-              Elke monteur heeft een standaardset meetmiddelen. Die staat al ingevuld bij een nieuwe F-gashandeling
-              op de werkbon.
+              Per monteur stel je een standaardset meetmiddelen in. Die staat al ingevuld bij een nieuwe
+              F-gashandeling op de werkbon.
             </li>
             <li>
               Een eigen controle, bijvoorbeeld met een ijkgewicht of referentiemeter, leg je vast en onderteken je.

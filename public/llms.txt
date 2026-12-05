@@ -27,7 +27,7 @@ Snellio is een Nederlandse CRM- en werkbonsoftware voor HVAC-installateurs, koel
 - Werkbon met een eigen PDF per handeling, met de certificaatnummers van bedrijf en monteur en de handtekening van de klant. Bij een drukproef is de hoge druk verplicht, bij vacumeren de einddruk en standtijd.
 - F-gassenbalans per kalenderjaar en per koudemiddel, in kilogram en CO2-equivalent met het GWP. Flessenkaart per cilinder als PDF. Lekcontrole in de forecast vanaf 5 ton CO2-equivalent, met de termijn uit art. 5 lid 6.
 - Logboek per installatie als PDF, ook zichtbaar voor de exploitant in het klantportaal. De QR-code op de kenplaat opent een openbare logboekpagina zonder naam of adres van de klant.
-- Meetmiddelen met kalibratiedatum, kalibratierapporten en aankoopfactuur, een standaardset per monteur, eigen controle met testcertificaat als PDF, en een melding in het dashboard 30 en 7 dagen voordat de kalibratie verloopt.
+- Meetmiddelen met kalibratiedatum, kalibratierapporten en aankoopfactuur, een standaardset per monteur in te stellen, eigen controle met testcertificaat als PDF, en een melding in het dashboard 30 en 7 dagen voordat de kalibratie verloopt.
 - Directiebeoordeling en verslag interne audit, digitaal ondertekend, als PDF. Klachtenregistratie met maatregelen en streefdatum. Bedrijfsdocumenten met vervaldatum.
 - Export als PDF, Excel en CSV, de auditmap als ZIP, en een volledige back-up als ZIP met alle gegevens in CSV en JSON.
 - Klantportaal

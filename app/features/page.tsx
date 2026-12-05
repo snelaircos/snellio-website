@@ -70,7 +70,7 @@ const details = [
     items: [
       'Register met kalibratiedatum, kalibratierapporten en aankoopfactuur',
       'Kalibratie-interval per soort meetmiddel',
-      'Standaardset meetmiddelen per monteur, al ingevuld op de werkbon',
+      'Standaardset meetmiddelen per monteur in te stellen, al ingevuld op de werkbon',
       'Eigen controle vastleggen en ondertekenen, met testcertificaat als PDF',
       'Melding in je dashboard 30 en 7 dagen voordat de kalibratie verloopt',
       'Bedrijfsdocumenten zoals het KvK-uittreksel met vervaldatum',
