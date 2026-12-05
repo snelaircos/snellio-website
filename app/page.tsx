@@ -73,8 +73,21 @@ const compliance: { title: string; desc: string; href?: string; linkLabel?: stri
     linkLabel: 'Lees hoe de audit werkt',
   },
   {
-    title: 'Brandbaar koudemiddel (R290)',
-    desc:  'Werk je aan propaan, dan zet Snellio bij de werkorder een veiligheidsdossier klaar: een TRA met de risico\'s en beheersmaatregelen, een werkvergunning waar die nodig is, en een LMRA die de monteur ter plaatse aftekent.',
+    title:     'Brandbaar koudemiddel (R290)',
+    desc:      'Werk je aan propaan, dan zet Snellio bij de werkorder een veiligheidsdossier klaar: een TRA met de risico\'s en beheersmaatregelen, een werkvergunning waar die nodig is, en een LMRA (Last Minute Risk Analysis) die de monteur ter plaatse aftekent. Naam, datum en tijdstip worden vastgelegd.',
+    href:      '/brl-100-software#veiligheidsdossier',
+    linkLabel: 'Zo werkt het veiligheidsdossier',
+  },
+  // Toegevoegd 5-12-2026, gecontroleerd in snellio-app main ec04f5e.
+  {
+    title:     'Auditmap voor BRL 100 v3.0',
+    desc:      'De voorbereidingslijst van de auditor als checklist in groen, oranje en rood, met peildatum en een steekproef van werkbonnen. Export als één ZIP met inhoudsopgave. Directiebeoordeling en verslag interne audit onderteken je digitaal, als PDF.',
+    href:      AUDITMAP_PAGE.path,
+    linkLabel: 'Zo staat je auditmap klaar',
+  },
+  {
+    title: 'Meetmiddelen en klachten',
+    desc:  'Meetmiddelen met kalibratiedatum en aankoopfactuur, een standaardset per monteur en een melding in je dashboard voordat de kalibratie verloopt. Klachten met maatregel en streefdatum.',
   },
   {
     title: 'Data in NL',
@@ -304,7 +317,7 @@ export default function HomePage() {
               Gemaakt voor de regels van jouw vak.
             </h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-5 auto-rows-fr">
+          <div className="grid md:grid-cols-2 gap-5 md:auto-rows-fr">
             {compliance.map(c => (
               <div
                 key={c.title}

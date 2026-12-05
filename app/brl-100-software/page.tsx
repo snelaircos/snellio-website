@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 import { articleSchema, breadcrumbSchema, faqSchema, personSchema, PERSON_PATH } from '@/lib/schemas'
-import { BTW, TRIAL_DAGEN } from '@/lib/constants'
+import { BTW, HANDBOEK, TRIAL_DAGEN } from '@/lib/constants'
 import { fmtEuro, planById } from '@/lib/pricing'
 import JsonLd               from '@/components/seo/JsonLd'
 import UpdatedOn            from '@/components/ui/UpdatedOn'
@@ -27,8 +27,10 @@ import { AUDITMAP_PAGE }    from '@/app/brl-100-versie-3/meta'
 // - De zichtbare datum is gelijk aan dateModified in het schema (meta.ts).
 
 const H1          = 'BRL 100: wat de auditor van je administratie vraagt'
+// Max. 155 tekens (nu 150). Wijkt af van 04-pagina-brl-100-software.md: op
+// verzoek van Rudy (5-12-2026) met BRL 100, F-gassen en LMRA erin.
 const DESCRIPTION =
-  'BRL 100 versie 3.0 uitgelegd voor koeltechnische installatiebedrijven: certificaat, audit, logboek, F-gassenbalans, meetinstrumenten en welke software daarbij helpt.'
+  'BRL 100 v3.0 voor installateurs: wat de auditor toetst en hoe Snellio F-gassen, logboek, kalibratie, TRA en LMRA vastlegt, met auditmap voor de audit.'
 
 export const metadata: Metadata = buildMetadata({
   title:         'BRL 100: wat de audit van je administratie vraagt, en welke software helpt | Snellio',
@@ -587,32 +589,169 @@ export default function Brl100SoftwarePage() {
               onder BRL 100 werkt.
             </p>
           </div>
-          <ul className={`${bullets} mt-5`}>
+          {/* Claims hieronder: 02-feature-factcheck.md, gecontroleerd in
+              snellio-app main ec04f5e op 5-12-2026. Geen hash-manifest in de
+              ZIP noemen (bestaat niet). LMRA nooit als eis. */}
+
+          <h3 className={h3}>F-gaslogboek per installatie</h3>
+          <ul className={bullets}>
             <li>
-              <strong className="text-[var(--text)]">Logboek per installatie</strong>: elke bijvulling, aftapping en lektestresultaat
-              wordt gekoppeld aan de installatie. Wie de QR-code op de kenplaat scant, opent de historie ter plekke.{' '}
+              Per installatie zet Snellio alle handelingen uit alle werkorders op volgorde in één logboek: het
+              register uit art. 7 van Verordening (EU) 2024/573. Elke bijvulling, aftapping en lektest komt erin.
+            </li>
+            <li>Het logboek haal je op als PDF per installatie, of als bundel per adres.</li>
+            <li>
+              In het klantportaal ziet de exploitant het logboek ook, tenzij je dat uitzet. Zo is de kopie voor de
+              eigenaar aantoonbaar overgedragen.
+            </li>
+            <li>
+              De kenplaat print je op je eigen labelprinter, met koudemiddel, GWP, vulling en CO₂-equivalent. De
+              QR-code erop is een extra, geen wettelijke eis. Wie hem scant, opent een openbare logboekpagina met de
+              installatie en de handelingen, zonder naam of adres van de klant.{' '}
               <Link href="/blog/digitaal-logboek-qr-kenplaat" className={anchor}>Lees hoe het digitale logboek werkt →</Link>
             </li>
+          </ul>
+
+          <h3 className={h3}>F-gassenbalans, flessenkaart en lekcontrole</h3>
+          <ul className={bullets}>
             <li>
-              <strong className="text-[var(--text)]">Koudemiddel- en flesregistratie</strong>: registratie in grammen per handeling,
-              automatisch omgezet naar kilogram, met restgewicht per fles en een F-gasbalans per periode.
+              Koudemiddel registreer je in grammen per handeling. Snellio rekent om naar kilogram en houdt het
+              restgewicht per fles bij.
             </li>
             <li>
-              <strong className="text-[var(--text)]">Lektestregistratie</strong>: lekdetector, serienummer, ijkdatum, testmethode,
-              testdruk, standtijd en resultaat als vaste velden. Snellio waarschuwt wanneer de ijkdatum van een
-              lekdetector verloopt.
+              De F-gassenbalans maakt Snellio per kalenderjaar en per koudemiddel, in kilogram en in CO₂-equivalent,
+              met het GWP erbij. Dat is de balans uit BRL 100 §3.3.
+            </li>
+            <li>Per cilinder een flessenkaart, in- en uitgaand, als PDF.</li>
+            <li>
+              Snellio berekent het CO₂-equivalent van de vulling en zet de lekcontrole in de forecast voor
+              installaties vanaf 5 ton CO₂-equivalent (art. 5 lid 1), met de termijn uit art. 5 lid 6.
+            </li>
+          </ul>
+
+          <h3 className={h3}>Werkbon met een PDF per handeling, drukbeproeving en vacuüm</h3>
+          <ul className={bullets}>
+            <li>
+              Per handeling, zoals koudemiddel toevoegen of aftappen, maakt Snellio een eigen PDF met de
+              certificaatnummers van je bedrijf en je monteur en de handtekening van de klant.
             </li>
             <li>
-              <strong className="text-[var(--text)]">Kenplaat</strong>: printbaar op je eigen labelprinter, met koudemiddel, GWP,
-              vulling en CO₂-equivalent, plus een QR-code naar het logboek.
+              Bij een drukproef is de hoge druk verplicht, bij vacumeren de einddruk en standtijd. Zonder die waarden
+              kan de bon niet getekend worden. Lege of nulwaarden tellen niet.
             </li>
             <li>
-              <strong className="text-[var(--text)]">Export</strong>: F-gasgegevens per installatie en per periode exporteerbaar voor
-              de certificerende instelling, de RVO of ILT.
+              Bij een lektest leg je lekdetector, serienummer, ijkdatum, testmethode, testdruk, standtijd en
+              resultaat vast in vaste velden.
             </li>
             <li>
-              <strong className="text-[var(--text)]">Van werkbon naar factuur</strong>: factureren vanuit de werkorder, met gratis
-              koppeling naar WeFact, Moneybird en Exact Online in elk pakket.
+              Factureren doe je vanuit de werkorder, met een gratis koppeling naar WeFact, Moneybird en Exact Online
+              in elk pakket.
+            </li>
+          </ul>
+
+          <h3 id="veiligheidsdossier" className={`${h3} scroll-mt-24`}>
+            Veiligheidsdossier bij R290: TRA, werkvergunning en LMRA
+          </h3>
+          <div className={prose}>
+            <p>
+              Bij brandbare koudemiddelen vraagt BRL 100 versie 3.0 om een taakrisicoanalyse (TRA) en om het
+              raadplegen van het explosieveiligheidsdocument van de exploitant. Een werkvergunning hoort bij werk in
+              een gevarenzone. Een LMRA (Last Minute Risk Analysis) is geen wettelijke eis, maar een gangbare laatste
+              check op locatie.
+            </p>
+          </div>
+          <ul className={`${bullets} mt-4`}>
+            <li>
+              Werk je aan een installatie met R290 of een ander brandbaar A3-koudemiddel, dan zet Snellio bij de
+              werkorder een veiligheidsdossier klaar: een TRA, een werkvergunning waar die nodig is, en een LMRA.
+            </li>
+            <li>
+              De monteur tekent TRA, werkvergunning en LMRA digitaal. Bij TRA en werkvergunning tekent ook de
+              toezichthouder of vergunningverstrekker. Naam, datum en tijdstip worden vastgelegd.
+            </li>
+            <li>
+              In de auditmap is een dossier pas volledig als de TRA ondertekend is en de LMRA getekend is vóór de
+              eerste registratie op de werkbon. Een LMRA achteraf telt niet.
+            </li>
+            <li>
+              Snellio levert de formulieren en de vastlegging. De beoordeling van de klus en de RI&amp;E blijven bij
+              de werkgever.
+            </li>
+          </ul>
+
+          <h3 className={h3}>Meetmiddelen met kalibratiedatum en aankoopfactuur</h3>
+          <ul className={bullets}>
+            <li>
+              Een register met aankoopfactuur, kalibratiedatum en kalibratierapporten met historie, en een
+              kalibratie-interval per soort meetmiddel.
+            </li>
+            <li>
+              Elke monteur heeft een standaardset meetmiddelen. Die staat al ingevuld bij een nieuwe F-gashandeling
+              op de werkbon.
+            </li>
+            <li>
+              Een eigen controle, bijvoorbeeld met een ijkgewicht of referentiemeter, leg je vast en onderteken je.
+              Snellio maakt er een testcertificaat van als PDF.
+            </li>
+            <li>Melding in je dashboard 30 en 7 dagen voordat de kalibratie verloopt.</li>
+          </ul>
+
+          <h3 className={h3}>Auditmap: de voorbereidingslijst van de auditor als checklist</h3>
+          <ul className={bullets}>
+            <li>
+              De lijst die je certificerende instelling voor de audit stuurt, staat in Snellio als checklist: 19
+              punten in groen, oranje of rood, en grijs als een punt niet van toepassing is.
+            </li>
+            <li>Je kiest een peildatum, een periode en hoeveel werkbonnen in de steekproef komen.</li>
+            <li>
+              Export als één ZIP met een inhoudsopgave. Werk je met het handboek in Snellio, dan is het eerste
+              document een kruisverwijzing: per eis van de BRL de plek in je handboek.
+            </li>
+            <li>
+              Groen betekent dat de gegevens in Snellio compleet zijn, niet dat de audit slaagt.{' '}
+              <Link href={AUDITMAP_PAGE.path} className={anchor}>Zo werkt de auditmap →</Link>
+            </li>
+          </ul>
+
+          <h3 className={h3}>Handboek, directiebeoordeling en interne audit</h3>
+          <ul className={bullets}>
+            <li>
+              Een kwaliteitshandboek gebaseerd op BRL 100 v3.0, ingevuld met je eigen bedrijfsgegevens, met een
+              kruisverwijzing per BRL-eis. Een nieuwe versie wordt pas definitief als de directie de
+              beleidsverklaring in Snellio ondertekent. {HANDBOEK.badge}.{' '}
+              <Link href={HANDBOEK.href} className={anchor}>Wat staat er in het handboek →</Link>
+            </li>
+            <li>
+              De directiebeoordeling (§2.2.2): Snellio vult de feiten van het jaar in, jij schrijft je oordeel en
+              acties en ondertekent. Het resultaat is een PDF bij je bedrijfsdocumenten.
+            </li>
+            <li>Het verslag van de interne audit maak en onderteken je in Snellio, ook als PDF.</li>
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted2)]">{HANDBOEK.disclaimer}</p>
+
+          <h3 className={h3}>Klachtenregistratie en bedrijfsdocumenten</h3>
+          <ul className={bullets}>
+            <li>
+              Per klacht leg je de oorzaak, de corrigerende en preventieve maatregel en een streefdatum vast.
+              Zonder eigen datum is dat vier weken na de klacht.
+            </li>
+            <li>
+              KvK-uittreksel en auditdocumenten met vervaldatum, en een melding in je dashboard voordat een document
+              verloopt.
+            </li>
+          </ul>
+
+          <h3 className={h3}>Export van je gegevens</h3>
+          <ul className={bullets}>
+            <li>
+              PDF: werkbon en handelingen, logboek, flessenkaart, F-gassenbalans, directiebeoordeling en interne
+              audit.
+            </li>
+            <li>Excel: F-gassenbalans, koudemiddeltransacties en koudemiddelvoorraad.</li>
+            <li>CSV: koudemiddelbalans en klachten.</li>
+            <li>
+              ZIP: de auditmap voor de auditor, en voor het hoofdaccount een volledige back-up met al je gegevens in
+              CSV en JSON.
             </li>
           </ul>
           <figure className="mt-8">
