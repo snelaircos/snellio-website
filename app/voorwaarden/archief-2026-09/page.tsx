@@ -5,7 +5,7 @@ import Container           from '@/components/ui/Container'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Algemene voorwaarden (archief, versie 2.0)',
-  description: 'Gearchiveerde versie 2.0 van de algemene voorwaarden van Snellio, geldig van 5 september 2026 tot 1 januari 2027.',
+  description: 'Gearchiveerde versie 2.0 van de algemene voorwaarden van Snellio, geldig van 5 september 2026 tot 1 februari 2027.',
   path:        '/voorwaarden/archief-2026-09',
   noIndex:     true,
 })
@@ -27,7 +27,7 @@ export default function VoorwaardenArchief202609Page() {
         <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Juridisch · Archief</p>
         <h1 className="font-outfit font-black text-[var(--text)] text-4xl mb-2">Algemene voorwaarden</h1>
         <p className="text-[var(--muted2)] text-sm mb-6">
-          Versie 2.0 · geldig van 5 september 2026 tot 1 januari 2027 ·{' '}
+          Versie 2.0 · geldig van 5 september 2026 tot 1 februari 2027 ·{' '}
           <Link href="/voorwaarden/archief-2026-08" className="underline hover:text-[var(--accent)]">vorige versie (augustus 2026)</Link>
         </p>
 
