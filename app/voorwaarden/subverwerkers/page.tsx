@@ -32,7 +32,7 @@ export default function SubverwerkersPage() {
         <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Juridisch</p>
         <h1 className="font-outfit font-black text-[var(--text)] text-4xl mb-2">Subverwerkers</h1>
         <p className="text-[var(--muted2)] text-sm mb-12">
-          Bijlage 2 bij de <Link href="/voorwaarden" className="underline hover:text-[var(--accent)]">algemene voorwaarden</Link> · versie {VOORWAARDEN.versie} · {VOORWAARDEN.datum}
+          Bijlage 2 bij de <Link href="/voorwaarden" className="underline hover:text-[var(--accent)]">algemene voorwaarden</Link> · versie {VOORWAARDEN.versie} · inhoudelijk gelijk aan versie {VOORWAARDEN.vorige.versie} ({VOORWAARDEN.vorige.datum})
         </p>
 
         <div className="text-[var(--text2)] text-sm leading-relaxed space-y-4 mb-8">

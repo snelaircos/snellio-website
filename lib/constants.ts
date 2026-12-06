@@ -42,12 +42,15 @@ export const BTW_AUTOMOTIVE = { short: 'incl. 21% btw' } as const
 // Versie van de juridische documenten (voorwaarden + bijlagen, privacybeleid).
 // LET OP: de app-repo (snellio-app) moet exact dezelfde strings gebruiken —
 // het versienummer wordt gelogd bij acceptatie (art. 3.2 voorwaarden).
-// Versie 2.1 (art. 5.3 prijzen excl. btw, 5.4 prijswijzigingen en CPI-indexatie,
-// 5.5 looptijd), geldig vanaf 1 februari 2027 (Rudy 06-12-2026); aangekondigd volgens art. 3.4.
-// Versie 2.0 staat bevroren op /voorwaarden/archief-2026-09.
+// Twee versies naast elkaar (Rudy 07-12-2026): versie 2.1 (art. 5.3 prijzen
+// excl. btw, 5.4 prijswijzigingen en CPI-indexatie, 5.5 looptijd) geldt voor
+// nieuwe aanmeldingen, vanaf de deploy. Versie 2.0 blijft gelden voor iedereen
+// die zich eerder aanmeldde; die tekst staat vast op /voorwaarden/versie-2-0.
+// Geen aankondiging, want voor bestaande klanten verandert er niets.
+// De app (lib/platform/juridisch.ts) gebruikt dezelfde versies en links.
 export const VOORWAARDEN = {
   versie: '2.1',
-  datum:  '1 februari 2027',
+  vorige: { versie: '2.0', datum: '5 september 2026', pad: '/voorwaarden/versie-2-0' },
 } as const
 
 export const NAV_ITEMS = [

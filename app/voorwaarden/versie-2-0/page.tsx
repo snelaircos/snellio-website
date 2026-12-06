@@ -4,9 +4,9 @@ import { buildMetadata }   from '@/lib/metadata'
 import Container           from '@/components/ui/Container'
 
 export const metadata: Metadata = buildMetadata({
-  title:       'Algemene voorwaarden (archief, versie 2.0)',
-  description: 'Gearchiveerde versie 2.0 van de algemene voorwaarden van Snellio, geldig van 5 september 2026 tot 1 februari 2027.',
-  path:        '/voorwaarden/archief-2026-09',
+  title:       'Algemene voorwaarden (versie 2.0)',
+  description: 'Versie 2.0 van de algemene voorwaarden van Snellio (5 september 2026). Blijft gelden voor klanten die zich vóór de invoering van versie 2.1 hebben aangemeld.',
+  path:        '/voorwaarden/versie-2-0',
   noIndex:     true,
 })
 
@@ -17,23 +17,25 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 )
 
-// Bevroren archieftekst van versie 2.0 (5 september 2026 t/m 31 december
-// 2026): bewust hardcoded (geen constanten uit lib/constants), zodat latere
-// wijzigingen deze historische versie niet aanpassen.
-export default function VoorwaardenArchief202609Page() {
+// Vaste tekst van versie 2.0 (5 september 2026). Blijft gelden voor klanten die
+// zich vóór de invoering van versie 2.1 hebben aangemeld (Rudy 07-12-2026).
+// Bewust hardcoded (geen constanten uit lib/constants), zodat latere
+// wijzigingen deze versie niet aanpassen. Letterlijk gelijk aan /voorwaarden
+// zoals die tot de invoering van 2.1 live stond.
+export default function VoorwaardenVersie20Page() {
   return (
     <div className="pt-32 pb-24 px-[5%]">
       <Container narrow>
-        <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Juridisch · Archief</p>
+        <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Juridisch · Versie 2.0</p>
         <h1 className="font-outfit font-black text-[var(--text)] text-4xl mb-2">Algemene voorwaarden</h1>
         <p className="text-[var(--muted2)] text-sm mb-6">
-          Versie 2.0 · geldig van 5 september 2026 tot 1 februari 2027 ·{' '}
+          Versie 2.0 · geldig vanaf 5 september 2026 ·{' '}
           <Link href="/voorwaarden/archief-2026-08" className="underline hover:text-[var(--accent)]">vorige versie (augustus 2026)</Link>
         </p>
 
         <div className="bg-[rgba(224,122,48,.08)] border border-[rgba(224,122,48,.3)] rounded-xl p-5 mb-6 text-sm text-[var(--text2)] leading-relaxed">
-          Dit is een gearchiveerde versie. De actuele voorwaarden staan op{' '}
-          <Link href="/voorwaarden" className="text-[var(--accent)] hover:underline">snellio.nl/voorwaarden</Link>.
+          Deze versie blijft gelden voor klanten die zich vóór de invoering van versie 2.1 hebben aangemeld. Voor nieuwe klanten gelden de{' '}
+          <Link href="/voorwaarden" className="text-[var(--accent)] hover:underline">algemene voorwaarden versie 2.1</Link>.
         </div>
 
         <div className="bg-[var(--navy3)] border border-[var(--border)] rounded-xl p-5 mb-12 text-sm text-[var(--text2)] leading-relaxed">
