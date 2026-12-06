@@ -5,11 +5,11 @@ import { breadcrumbSchema, faqSchema } from '@/lib/schemas'
 import JsonLd            from '@/components/seo/JsonLd'
 import HeroAnimation     from '@/components/sections/automotive/HeroAnimation'
 import AutomotivePricing from '@/components/sections/automotive/AutomotivePricing'
-import { BTW_AUTOMOTIVE as BTW, SITE } from '@/lib/constants'
+import { BTW_AUTOMOTIVE as BTW, SITE, TRIAL_DAGEN } from '@/lib/constants'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Werkplaatssoftware voor garages & autobedrijven | Snellio',
-  description: 'Eén tool voor je werkplaats, werkbladen, voertuigen, klanten, planning, offertes en facturen. Geef Snellio het kenteken, de rest regelt zich. 14 dagen gratis.',
+  description: `Eén tool voor je werkplaats, werkbladen, voertuigen, klanten, planning, offertes en facturen. Geef Snellio het kenteken, de rest regelt zich. ${TRIAL_DAGEN} dagen gratis.`,
   path:        '/automotive',
 })
 

@@ -3,8 +3,11 @@ import { buildMetadata }  from '@/lib/metadata'
 import { breadcrumbSchema } from '@/lib/schemas'
 import JsonLd    from '@/components/seo/JsonLd'
 import Container from '@/components/ui/Container'
+import Image     from 'next/image'
 import Button    from '@/components/ui/Button'
-import { POSTS } from '@/lib/posts'
+import { POSTS, leestijd } from '@/lib/posts'
+import { bestaandBeeld } from '@/lib/publicFiles'
+import { CategorieIcoon, categorieStijl } from '@/lib/blogCategorie'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Blog, Tips & kennis voor HVAC-installateurs',
@@ -19,7 +22,10 @@ const posts = POSTS.map(p => ({
   title:    p.title,
   excerpt:  p.description,
   category: p.category,
-  readTime: p.readTime,
+  readTime: leestijd(p),
+  // Eigen afbeelding alleen als het bestand er is; anders icoon en tint van
+  // de categorie (lib/blogCategorie.tsx).
+  beeld:    bestaandBeeld(p),
 }))
 
 export default function BlogPage() {
@@ -52,10 +58,26 @@ export default function BlogPage() {
               className="reveal group flex flex-col bg-[var(--navy3)] border border-[var(--border)] rounded-2xl overflow-hidden hover:border-[rgba(10,187,214,.25)] transition-all duration-300 hover:-translate-y-1"
               style={{ transitionDelay: `${i * 60}ms` }}
             >
-              {/* Placeholder afbeelding */}
-              <div className="h-40 bg-gradient-to-br from-[var(--navy)] to-[var(--navy3)] flex items-center justify-center text-4xl">
-                ❄️
-              </div>
+              {post.beeld ? (
+                <div className="relative h-40 overflow-hidden border-b border-[var(--border)] bg-white">
+                  <Image
+                    src={post.beeld.src}
+                    alt={post.beeld.alt}
+                    fill
+                    sizes="(min-width: 1024px) 330px, (min-width: 768px) 46vw, 92vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div
+                  className="h-40 flex items-center justify-center border-b border-[var(--border)]"
+                  style={{ background: `linear-gradient(135deg, ${categorieStijl(post.category).kleur}14, ${categorieStijl(post.category).kleur}33)` }}
+                >
+                  <span className="flex items-center justify-center w-20 h-20 rounded-2xl bg-white/80 ring-1 ring-[var(--border)]">
+                    <CategorieIcoon categorie={post.category} size={40} />
+                  </span>
+                </div>
+              )}
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex items-center gap-3 mb-3">
                   <span className="text-xs font-mono text-[var(--accent)] bg-[rgba(10,187,214,.1)] px-2.5 py-1 rounded-full">

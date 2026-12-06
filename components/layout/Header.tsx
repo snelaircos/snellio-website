@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { NAV_ITEMS, SITE } from '@/lib/constants'
+import { NAV_ITEMS, SITE, TRIAL_DAGEN } from '@/lib/constants'
 import Button from '@/components/ui/Button'
 
 const AUTOMOTIVE_NAV = [
@@ -22,7 +22,7 @@ export default function Header() {
   // Automotive is in ontwikkeling: nog geen aanmeldingen — CTA gaat naar contact.
   const signupHref   = isAutomotive ? '/contact' : '/registreren'
   const signupLabel  = isAutomotive ? 'Hou mij op de hoogte' : 'Gratis starten →'
-  const signupLabelL = isAutomotive ? 'Hou mij op de hoogte →' : 'Start 14 dagen gratis →'
+  const signupLabelL = isAutomotive ? 'Hou mij op de hoogte →' : `Start ${TRIAL_DAGEN} dagen gratis →`
 
   // Licht thema sitebreed, in de stijl van de Snellio-app: witte balk,
   // donkere tekst, blauwe accenten. Navigatie gecentreerd in de balk.

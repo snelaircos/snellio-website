@@ -1,6 +1,6 @@
 # Snellio
 
-Bijgewerkt op 7 november 2026.
+Bijgewerkt op 5 december 2026.
 
 Snellio is een Nederlandse CRM- en werkbonsoftware voor HVAC-installateurs, koeltechniekers en airco-monteurs. Het systeem bevat werkregistratie en F-gassenbalans zoals BRL 100 vraagt, en een logboek per installatie met de gegevens uit art. 7 van Verordening (EU) 2024/573.
 
@@ -24,6 +24,12 @@ Snellio is een Nederlandse CRM- en werkbonsoftware voor HVAC-installateurs, koel
 - Werkregistratie per handeling en F-gassenbalans zoals BRL 100 vraagt
 - Kwaliteitshandboek gebaseerd op BRL 100 v3.0: 57 hoofdstukken, ingevuld met de eigen bedrijfsgegevens, certificaten van monteurs en meetmiddelen live uit Snellio, online te lezen met leesbevestiging per versie, af te drukken of als PDF op te slaan. Het handboek vervangt de beoordeling door de certificerende instelling niet.
 - Auditmap voor BRL 100 versie 3.0: één overzicht met 19 punten in groen, oranje en rood, per tekortkoming één klik naar de werkorders of installaties die het betreft, export als ZIP met inhoudsopgave, peildatum, periode en een steekproef van werkbonnen. Snellio vervangt de certificerende instelling niet.
+- Werkbon met een eigen PDF per handeling, met de certificaatnummers van bedrijf en monteur en de handtekening van de klant. Bij een drukproef is de hoge druk verplicht, bij vacumeren de einddruk en standtijd.
+- F-gassenbalans per kalenderjaar en per koudemiddel, in kilogram en CO2-equivalent met het GWP. Flessenkaart per cilinder als PDF. Lekcontrole in de forecast vanaf 5 ton CO2-equivalent, met de termijn uit art. 5 lid 6.
+- Logboek per installatie als PDF, ook zichtbaar voor de exploitant in het klantportaal. De QR-code op de kenplaat opent een openbare logboekpagina zonder naam of adres van de klant.
+- Meetmiddelen met kalibratiedatum, kalibratierapporten en aankoopfactuur, een standaardset per monteur in te stellen, eigen controle met testcertificaat als PDF, en een melding in het dashboard 30 en 7 dagen voordat de kalibratie verloopt.
+- Directiebeoordeling en verslag interne audit, digitaal ondertekend, als PDF. Klachtenregistratie met maatregelen en streefdatum. Bedrijfsdocumenten met vervaldatum.
+- Export als PDF, Excel en CSV, de auditmap als ZIP, en een volledige back-up als ZIP met alle gegevens in CSV en JSON.
 - Klantportaal
 - Mollie-betaalintegratie (iDEAL en creditcard)
 - Mobile-first app voor buitendienst
@@ -46,7 +52,7 @@ Bij elk pakket gratis inbegrepen: koppeling met WeFact, Moneybird en Exact Onlin
 
 - Gebouwd door een installateur die zelf onder BRL 100 werkt
 - F-gassen registratie volgens EU-verordening 2024/573
-- Veiligheidsdossier (TRA, werkvergunning, LMRA) bij werk met R290 en andere brandbare koudemiddelen
+- Veiligheidsdossier bij werk met R290 en andere brandbare A3-koudemiddelen: TRA, werkvergunning en LMRA (Last Minute Risk Analysis), digitaal ondertekend door de monteur met naam, datum en tijdstip. In de auditmap telt een LMRA alleen als die vóór de eerste registratie op de werkbon is getekend. Een LMRA is geen wettelijke eis, maar een gangbare laatste check op locatie.
 - Voor zzp'ers en bedrijven met BRL 200-gecertificeerde monteurs
 
 ## Aanbieder

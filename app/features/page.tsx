@@ -7,7 +7,7 @@ import JsonLd    from '@/components/seo/JsonLd'
 import Container from '@/components/ui/Container'
 import Button    from '@/components/ui/Button'
 import Cta       from '@/components/sections/Cta'
-import { CERTS } from '@/lib/constants'
+import { CERTS, TRIAL_DAGEN } from '@/lib/constants'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Functies, Wat kan Snellio?',
@@ -34,6 +34,8 @@ const details = [
     items: [
       'Digitale werkbon met klanthandtekening ter plaatse',
       'PDF werkbon automatisch gegenereerd',
+      'Per handeling een eigen PDF met de certificaatnummers van je bedrijf en je monteur en de handtekening van de klant',
+      'Drukproef en vacuüm: zonder hoge druk, einddruk en standtijd kan de bon niet getekend worden',
       'Versturen per e-mail direct na uitvoering',
       'Koeltechnische handelingen per type: inbedrijfstelling, lektest, vacuüm, F-gas',
     ],
@@ -42,10 +44,36 @@ const details = [
     icon: '❄️', title: 'F-gassen & koudemiddelregistratie',
     items: [
       'Flesregistratie en F-gassenbalans zoals BRL 100 vraagt',
+      'F-gassenbalans per koudemiddel in kilogram en CO₂-equivalent, met het GWP',
+      'Flessenkaart per cilinder, in- en uitgaand, als PDF',
       'Automatische gram-/kg-berekening per handeling',
       'Track & trace per fles en installatie',
-      'Digitaal logboek per installatie (art. 7 EU F-gas 2024/573), via QR op de kenplaat',
+      'Digitaal logboek per installatie (art. 7 EU F-gas 2024/573), als PDF en via QR op de kenplaat',
+      'Logboek ook in het klantportaal van de exploitant, tenzij je dat uitzet',
+      'Lekcontrole in de forecast vanaf 5 ton CO₂-equivalent, met de termijn uit art. 5 lid 6',
       'Waarschuwing bij lektest en ijkdatum lekdetector',
+    ],
+  },
+  {
+    icon: '🗂️', title: 'Auditmap & kwaliteitssysteem',
+    items: [
+      'Auditmap: de voorbereidingslijst van de auditor als checklist, 19 punten in groen, oranje, rood of grijs',
+      'Peildatum, periode en een steekproef van werkbonnen',
+      'Export als één ZIP met inhoudsopgave en een kruisverwijzing van BRL-eis naar handboek',
+      'BRL 100 v3.0-handboek met je eigen bedrijfsgegevens en digitaal ondertekende beleidsverklaring (Basis, Pro en Enterprise met jaarbetaling)',
+      'Directiebeoordeling en verslag interne audit, digitaal ondertekend, als PDF',
+      'Klachtenregistratie met maatregelen en streefdatum',
+    ],
+  },
+  {
+    icon: '📏', title: 'Meetmiddelen & kalibratie',
+    items: [
+      'Register met kalibratiedatum, kalibratierapporten en aankoopfactuur',
+      'Kalibratie-interval per soort meetmiddel',
+      'Standaardset meetmiddelen per monteur in te stellen, al ingevuld op de werkbon',
+      'Eigen controle vastleggen en ondertekenen, met testcertificaat als PDF',
+      'Melding in je dashboard 30 en 7 dagen voordat de kalibratie verloopt',
+      'Bedrijfsdocumenten zoals het KvK-uittreksel met vervaldatum',
     ],
   },
   {
@@ -53,7 +81,7 @@ const details = [
     items: [
       'Werkregistratie per installatie en per circuit, zoals BRL 100 §2.5.2 vraagt',
       'Kopie van de werkregistratie voor de eigenaar of exploitant, digitaal',
-      'Export per installatie en per periode (csv en pdf) voor de auditor',
+      'Export als PDF, Excel en CSV, de auditmap als ZIP voor de auditor',
       'BRL 200-nummer van je monteurs in de monteursinstellingen',
       'Digitale handtekening inclusief klantbevestiging',
     ],
@@ -83,7 +111,8 @@ const details = [
       'Dashboard met openstaande en uitgevoerde werkorders',
       'F-gas balans per periode',
       'Forecast van geplande werkzaamheden',
-      'Exporteer gegevens voor je eigen administratie',
+      'Export als PDF, Excel en CSV',
+      'Volledige back-up als ZIP met al je gegevens in CSV en JSON (hoofdaccount)',
     ],
   },
 ]
@@ -108,7 +137,7 @@ export default function FeaturesPage() {
           <p className="text-[var(--text2)] text-lg leading-relaxed max-w-xl mx-auto mb-10">
             Snellio is gebouwd door een installateur, voor installateurs. Iedere functie is ingegeven door echte werksituaties in de koeltechniek.
           </p>
-          <Button href="/registreren" size="lg">Start 14 dagen gratis →</Button>
+          <Button href="/registreren" size="lg">Start {TRIAL_DAGEN} dagen gratis →</Button>
         </Container>
       </section>
 
@@ -130,6 +159,12 @@ export default function FeaturesPage() {
             </article>
           ))}
         </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-[var(--text2)]">
+          Wat de auditor van je administratie vraagt, lees je bij{' '}
+          <Link href="/brl-100-software" className="text-[var(--accent)] font-medium hover:underline">BRL 100 software</Link>.
+          Hoe de auditmap werkt, staat op{' '}
+          <Link href="/brl-100-versie-3" className="text-[var(--accent)] font-medium hover:underline">BRL 100 versie 3.0</Link>.
+        </p>
       </section>
 
       {/* ── Veiligheidsdossier bij brandbaar koudemiddel ── */}
@@ -145,7 +180,8 @@ export default function FeaturesPage() {
             <p className="text-[var(--text2)] text-base leading-relaxed max-w-2xl mx-auto">
               Werk je aan propaan, dan hoort er vóór aanvang een dossier klaar te liggen. Snellio maakt
               het aan bij de werkorder: een TRA met de risico&apos;s en beheersmaatregelen, een
-              werkvergunning waar die nodig is, en een LMRA die de monteur ter plaatse invult.
+              werkvergunning waar die nodig is, en een LMRA (Last Minute Risk Analysis) die de monteur ter
+              plaatse invult. Een LMRA is geen wettelijke eis, maar een gangbare laatste check op locatie.
             </p>
           </div>
 
@@ -174,8 +210,10 @@ export default function FeaturesPage() {
 
           <p className="text-center text-[var(--muted2)] text-sm leading-relaxed max-w-3xl mx-auto">
             Snellio levert de formulieren en legt alles vast, inclusief handtekeningen van uitvoerder,
-            toezichthouder en klant, en een tijdlijn per dossier voor de audit. De beoordeling van de
-            klus en de RI&amp;E blijven bij de werkgever.
+            toezichthouder en klant met naam, datum en tijdstip, en een tijdlijn per dossier voor de audit.
+            In de auditmap is een dossier pas volledig als de TRA ondertekend is en de LMRA getekend is
+            vóór de eerste registratie op de werkbon. De beoordeling van de klus en de RI&amp;E blijven
+            bij de werkgever.
           </p>
         </Container>
       </section>

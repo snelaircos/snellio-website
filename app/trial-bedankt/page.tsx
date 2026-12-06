@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SITE } from '@/lib/constants'
+import { SITE, TRIAL_DAGEN } from '@/lib/constants'
 
 // Legacy bedankt-pagina. Vuurt bewust GEEN conversie: de URL is vrij te
 // openen en er is hier geen backend-bevestiging. De trial-conversie zit in
@@ -30,7 +30,7 @@ export default function TrialBedanktPage() {
           </div>
 
           <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">
-            14 dagen gratis gestart
+            {TRIAL_DAGEN} dagen gratis gestart
           </p>
 
           <h1 className="font-outfit font-black text-[var(--text)] text-3xl tracking-tight mb-4">
@@ -38,7 +38,7 @@ export default function TrialBedanktPage() {
           </h1>
 
           <p className="text-[var(--text2)] text-base leading-relaxed mb-10">
-            Je account is aangemaakt. Je hebt nu <strong className="text-[var(--text)]">14 dagen gratis</strong> toegang tot alle functies. Opzeggen wanneer je wilt.
+            Je account is aangemaakt. Je hebt nu <strong className="text-[var(--text)]">{TRIAL_DAGEN} dagen gratis</strong> toegang tot alle functies. Opzeggen wanneer je wilt.
           </p>
 
           {/* Volgende stappen */}

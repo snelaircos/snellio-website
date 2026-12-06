@@ -10,7 +10,7 @@ import Container from '@/components/ui/Container'
 
 export const metadata: Metadata = buildMetadata({
   title:       'Snellio prijzen | Software voor installatiebedrijven',
-  description: 'Bekijk de prijzen van Snellio. Alle functies inbegrepen, prijzen excl. btw. Start 14 dagen gratis en kies daarna het abonnement dat bij jouw installatiebedrijf past.',
+  description: `Bekijk de prijzen van Snellio. Alle functies inbegrepen, prijzen excl. btw. Start ${TRIAL_DAGEN} dagen gratis en kies daarna het abonnement dat bij jouw installatiebedrijf past.`,
   path:        '/pricing',
 })
 

@@ -61,8 +61,8 @@ export const NAV_ITEMS = [
 // Elk pakket bevat álle Snellio-functies. Het prijsverschil zit in de grootte
 // van het bedrijf (aantal monteurs); Enterprise bevat daarnaast de
 // AI-assistent, eigen maildomein, onboarding en voorrang bij support.
-// Starter wordt niet meer aangeboden. Bestaande klanten (founding partners)
-// houden hun tarief; dat staat niet op de site.
+// Starter wordt niet meer aangeboden. Bestaande klanten met een vastgezet
+// tarief houden dat; dat staat niet op de site.
 //
 // Niemand kiest op de site een pakket. Elke klant start met 14 dagen gratis
 // en kiest pas in de app, tijdens de trial, abonnement en betaalwijze. De

@@ -1,4 +1,5 @@
 import Button from '@/components/ui/Button'
+import { TRIAL_DAGEN } from '@/lib/constants'
 
 export default function Cta() {
   return (
@@ -20,14 +21,14 @@ export default function Cta() {
         <h2 className="font-outfit font-black text-[var(--text)] tracking-tight leading-[1.1] mb-5"
             style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)' }}>
           Start vandaag nog.<br />
-          <span className="text-[var(--accent)]">Probeer 14 dagen gratis.</span>
+          <span className="text-[var(--accent)]">Probeer {TRIAL_DAGEN} dagen gratis.</span>
         </h2>
         <p className="text-[var(--text2)] text-[1.05rem] leading-relaxed mb-10">
           Binnen 5 minuten aan het werk, zonder betaling of pakketkeuze. Alle functies direct beschikbaar; je abonnement kies je later.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Button href="/registreren" size="lg">
-            Start 14 dagen gratis →
+            Start {TRIAL_DAGEN} dagen gratis →
           </Button>
           <Button href="/demo" variant="ghost" size="lg">
             Vraag demo aan

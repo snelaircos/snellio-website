@@ -169,7 +169,7 @@ const faqs = [
   },
   {
     question: 'Kan ik mijn oude werkbonnen meenemen?',
-    answer:   'Klanten, locaties, werkorders en installaties zet je over via CSV-import of via de API. Werkbonnen die al in Snellio getekend zijn, worden niet aangepast. Mist er een drukproef- of vacuümwaarde, dan laat de auditmap dat wel zien.',
+    answer:   'Klanten, locaties en contactpersonen importeer je zelf via CSV. Installaties en werkorders zetten we bij de start samen met je over. Werkbonnen die al in Snellio getekend zijn, worden niet aangepast. Mist er een drukproef- of vacuümwaarde, dan laat de auditmap dat wel zien.',
   },
   {
     question: 'Werkt het ook als ik alleen monteur ben?',

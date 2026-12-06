@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Button from '@/components/ui/Button'
 import Container from '@/components/ui/Container'
+import { TRIAL_DAGEN } from '@/lib/constants'
 
 interface LandingHeroProps {
   badge?:        string
@@ -21,7 +22,7 @@ export default function LandingHero({
   headingAccent,
   sub,
   meta,
-  ctaPrimary   = { label: 'Start 14 dagen gratis →', href: '/registreren' },
+  ctaPrimary   = { label: `Start ${TRIAL_DAGEN} dagen gratis →`, href: '/registreren' },
   ctaSecondary = { label: 'Bekijk prijzen',           href: '/pricing'     },
   stats,
   trustLine,

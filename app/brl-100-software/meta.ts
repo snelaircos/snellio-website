@@ -5,5 +5,5 @@
 export const BRL100_PAGE = {
   path:          '/brl-100-software',
   datePublished: '2026-09-15T09:00:00+02:00',
-  dateModified:  '2026-09-15T09:00:00+02:00',
+  dateModified:  '2026-12-05T10:00:00+01:00',
 } as const

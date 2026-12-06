@@ -6,7 +6,7 @@ import {
   breadcrumbSchema, personSchema,
   PERSON_NAME, PERSON_JOBTITLE, PERSON_PATH, PERSON_LINKEDIN,
 } from '@/lib/schemas'
-import { POSTS } from '@/lib/posts'
+import { POSTS, leestijd } from '@/lib/posts'
 import { SITE } from '@/lib/constants'
 import JsonLd from '@/components/seo/JsonLd'
 
@@ -141,7 +141,7 @@ export default function RudySnelPage() {
                     {post.title}
                   </Link>
                   <p className="mt-1 text-sm text-[var(--muted2)]">
-                    <time dateTime={post.dateISO}>{post.date}</time> · {post.readTime}
+                    <time dateTime={post.dateISO}>{post.date}</time> · {leestijd(post)}
                   </p>
                 </li>
               ))}

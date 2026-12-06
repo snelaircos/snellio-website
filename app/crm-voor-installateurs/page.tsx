@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/metadata'
 import { breadcrumbSchema, faqSchema, webPageSchema } from '@/lib/schemas'
-import { SITE } from '@/lib/constants'
+import { SITE, TRIAL_DAGEN } from '@/lib/constants'
 import { CRM_PAGE } from './meta'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -14,8 +14,8 @@ const DemoForm = dynamic(() => import('@/components/forms/DemoForm'))
 const Cta      = dynamic(() => import('@/components/sections/Cta'))
 import LandingInternalLinks from '@/components/sections/LandingInternalLinks'
 
-const TITLE       = 'CRM voor installateurs, probeer 14 dagen gratis'
-const DESCRIPTION = 'CRM voor installateurs in koeltechniek. Werkbon, planning, F-gassen en factuur in één app. Probeer 14 dagen gratis.'
+const TITLE       = `CRM voor installateurs, probeer ${TRIAL_DAGEN} dagen gratis`
+const DESCRIPTION = `CRM voor installateurs in koeltechniek. Werkbon, planning, F-gassen en factuur in één app. Probeer ${TRIAL_DAGEN} dagen gratis.`
 
 export const metadata: Metadata = buildMetadata({
   title:       `${TITLE} | Snellio`,
@@ -39,7 +39,7 @@ const benefits = [
 ]
 
 const stappen = [
-  { nr: '1', title: 'Maak gratis een account aan',     desc: 'Probeer 14 dagen gratis. 5 minuten en je bent actief.' },
+  { nr: '1', title: 'Maak gratis een account aan',     desc: `Probeer ${TRIAL_DAGEN} dagen gratis. 5 minuten en je bent actief.` },
   { nr: '2', title: 'Voeg klanten en installaties toe', desc: 'Of vraag een demo aan. Wij helpen je bij de start.' },
   { nr: '3', title: 'Werk slimmer vanaf dag één',       desc: 'Minder papier, minder fouten, meer tijd voor het werk.' },
 ]
@@ -58,7 +58,7 @@ const faqs = [
     answer:   'Echt voor koeltechniek. Snellio is gebouwd door Rudy Snel, eigenaar van Snel Airco\'s en zelf STEK-gecertificeerd. F-gassenregistratie, BRL 100-werkregistratie en de lekcontroletermijn uit art. 5 zitten in de kern, niet als plug-in.',
   },
   {
-    question: 'Wat als ik na 14 dagen wil stoppen?',
+    question: `Wat als ik na ${TRIAL_DAGEN} dagen wil stoppen?`,
     answer:   'Dan stop je. Geen jaarcontract, geen lock-in. De trial loopt vanzelf af.',
   },
 ]
@@ -132,7 +132,7 @@ export default function CrmVoorInstallateursAdsPage() {
             </h1>
 
             <p className="text-[var(--text2)] text-[1rem] leading-[1.7] mb-6 max-w-md">
-              Werkbon, planning, F-gassen en facturatie. Allemaal in één app op je telefoon. Probeer 14 dagen gratis.
+              Werkbon, planning, F-gassen en facturatie. Allemaal in één app op je telefoon. Probeer {TRIAL_DAGEN} dagen gratis.
             </p>
 
             {/* Trust bullets */}
@@ -151,12 +151,12 @@ export default function CrmVoorInstallateursAdsPage() {
             </ul>
 
             <div className="flex flex-wrap gap-3">
-              <Button href="/registreren" size="lg">Start 14 dagen gratis →</Button>
+              <Button href="/registreren" size="lg">Start {TRIAL_DAGEN} dagen gratis →</Button>
               <Button href="#demo-form" variant="ghost" size="lg">Plan mijn demo</Button>
             </div>
 
             <p className="text-[var(--muted)] text-xs mt-4">
-              Probeer 14 dagen gratis • Opzeggen wanneer je wilt • Nederlandse support
+              Probeer {TRIAL_DAGEN} dagen gratis • Opzeggen wanneer je wilt • Nederlandse support
             </p>
           </div>
         </div>
@@ -236,13 +236,13 @@ export default function CrmVoorInstallateursAdsPage() {
           <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Klaar om te starten?</p>
           <h2 className="font-outfit font-black text-[var(--text)] tracking-tight mb-5" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)' }}>
             Start vandaag nog.<br />
-            <span className="text-[var(--accent)]">Probeer 14 dagen gratis.</span>
+            <span className="text-[var(--accent)]">Probeer {TRIAL_DAGEN} dagen gratis.</span>
           </h2>
           <p className="text-[var(--text2)] text-base mb-8">
             Binnen 5 minuten actief. Of vraag eerst een demo aan. We helpen je graag.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Button href="/registreren" size="lg">Start 14 dagen gratis →</Button>
+            <Button href="/registreren" size="lg">Start {TRIAL_DAGEN} dagen gratis →</Button>
             <Button href="#demo-form" variant="ghost" size="lg">Plan mijn demo</Button>
           </div>
         </Container>

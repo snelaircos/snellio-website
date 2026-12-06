@@ -5,5 +5,5 @@
 export const HOME_PAGE = {
   path:          '/',
   datePublished: '2026-04-02T13:13:48+02:00',
-  dateModified:  '2026-11-01T10:00:00+01:00',
+  dateModified:  '2026-12-06T21:00:00+01:00',
 } as const
