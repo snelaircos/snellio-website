@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Juridisch</p>
         <h1 className="font-outfit font-black text-[var(--text)] text-4xl mb-2">Privacybeleid</h1>
         <p className="text-[var(--muted2)] text-sm mb-12">
-          Versie {VOORWAARDEN.versie} · inhoudelijk gelijk aan versie {VOORWAARDEN.vorige.versie} ({VOORWAARDEN.vorige.datum}) ·{' '}
+          Versie {VOORWAARDEN.versie}{VOORWAARDEN.datum ? ` (${VOORWAARDEN.datum})` : ''} · inhoudelijk gelijk aan versie {VOORWAARDEN.vorige.versie} ({VOORWAARDEN.vorige.datum}) ·{' '}
           <Link href="/privacy/archief-2025-01" className="underline hover:text-[var(--accent)]">vorige versie (januari 2025)</Link>
         </p>
 

@@ -24,11 +24,11 @@ export default function VoorwaardenPage() {
         <p className="font-mono text-[.65rem] text-[var(--accent)] uppercase tracking-[.14em] mb-3">Juridisch</p>
         <h1 className="font-outfit font-black text-[var(--text)] text-4xl mb-2">Algemene voorwaarden</h1>
         <p className="text-[var(--muted2)] text-sm mb-6">
-          Versie {VOORWAARDEN.versie} · voor klanten die zich aanmelden vanaf de invoering van deze versie
+          Versie {VOORWAARDEN.versie} · {VOORWAARDEN.datum ? `geldig vanaf ${VOORWAARDEN.datum}` : 'voor klanten die zich aanmelden vanaf de invoering van deze versie'}
         </p>
 
         <div className="bg-[rgba(224,122,48,.08)] border border-[rgba(224,122,48,.3)] rounded-xl p-5 mb-6 text-sm text-[var(--text2)] leading-relaxed">
-          Was je al klant voordat versie {VOORWAARDEN.versie} werd ingevoerd? Dan blijven voor jou de{' '}
+          Was je al klant {VOORWAARDEN.datum ? `vóór ${VOORWAARDEN.datum}` : `voordat versie ${VOORWAARDEN.versie} werd ingevoerd`}? Dan blijven voor jou de{' '}
           <Link href={VOORWAARDEN.vorige.pad} className="text-[var(--accent)] hover:underline">algemene voorwaarden versie {VOORWAARDEN.vorige.versie} ({VOORWAARDEN.vorige.datum})</Link>{' '}
           gelden. Welke versie voor jouw account geldt, zie je in Snellio onder Instellingen → Juridisch.
         </div>

@@ -50,6 +50,9 @@ export const BTW_AUTOMOTIVE = { short: 'incl. 21% btw' } as const
 // De app (lib/platform/juridisch.ts) gebruikt dezelfde versies en links.
 export const VOORWAARDEN = {
   versie: '2.1',
+  // Deploydatum van 2.1 in de kop (Rudy 07-12-2026). null tot de deploy; wordt
+  // gezet door scripts/zet-datum-2-1.ts in de app-repo (--site).
+  datum: null as string | null,
   vorige: { versie: '2.0', datum: '5 september 2026', pad: '/voorwaarden/versie-2-0' },
 } as const
 
