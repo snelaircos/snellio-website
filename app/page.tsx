@@ -122,7 +122,6 @@ const faqs = [
   { question: HANDBOEK.faq.question,                  answer: HANDBOEK.faq.answer },
   { question: 'Wat als ik wil opzeggen?',               answer: 'Eén klik in je dashboard. Geen opzegtermijn na de eerste maand.' },
   { question: 'Hosten jullie in Nederland?',            answer: 'EU-region (Supabase Frankfurt). AVG-conform.' },
-  { question: 'Kan een monteur ook offline werken?',    answer: 'Nee. Snellio werkt in de browser en heeft een internetverbinding nodig. Zonder verbinding kun je geen werkbon invullen.' },
 ]
 
 // ── Tailwind utility-class shorthand voor primaire/secundaire knoppen
