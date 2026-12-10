@@ -7,6 +7,9 @@ de hero, vóór het product. Rudy wil het lager. Alleen docs; de lokale sessie b
 Bijgewerkt 10 december 2026: de handboeksectie staat nu als donkere band op
 plek 3. Zie §1a; die volgorde vervangt de tabel in §1.
 
+Bijgewerkt 11 december 2026: de FAQ-vraag over offline werken is weg, op de
+homepage en op `/features`. Zie §3, FAQ.
+
 ## 1. Nieuwe volgorde
 
 Logica: probleem, product, bewijs, regels, mens, prijs, vragen, actie. Het
@@ -108,8 +111,12 @@ aanname is niet gemeten.
 - **Prijzen.** Blijft `HomePricing`. Eén regel eronder: "Alle functies in elk
   pakket. Je betaalt voor het aantal monteurs en installaties." uit
   `INBEGREPEN`-context, geen bedragen in tekst.
-- **FAQ.** Blijft `<details>`. Antwoord "Kan een monteur ook offline werken?"
-  is in 5b al gecorrigeerd; controleren dat dat live staat.
+- **FAQ.** Blijft `<details>`. De vraag "Kan een monteur ook offline werken?"
+  is op 11 december 2026 weggehaald op verzoek van Rudy Snel: hij heeft die
+  vraag nog niet gekregen en wil hem niet op de homepage (commit `e1f893d`).
+  Op zijn verzoek is dezelfde dag ook de vraag "Werkt de app ook offline?" van
+  `/features` gehaald. Niet terugzetten zonder akkoord van Rudy. De regel uit `02`
+  blijft: offline werken is niet beschikbaar en wordt nooit geclaimd.
 - **Slot-CTA.** Blijft.
 - **Sectieritme.** Overal dezelfde verticale ruimte (`py-20`, strip `py-8`),
   dezelfde eyebrow-stijl (mono, uppercase, accent), H2 in dezelfde maat.
@@ -134,3 +141,6 @@ Sinds 10-12-2026 ook: de handboeksectie is de derde sectie (`#handboek`), met
 de bewijszin, de waarde "al snel meer dan €2.000 excl. btw", de regel over het
 voorbeeld in de proefperiode en de disclaimer. Knoppen naar `/registreren` en
 `/brl-100-handboek`.
+
+Sinds 11-12-2026 ook: de FAQ op de homepage heeft 5 vragen en geen vraag over
+offline werken. Ook de FAQ op `/features` heeft geen offline-vraag.
