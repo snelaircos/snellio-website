@@ -12,16 +12,21 @@ import { HOME_PAGE }     from './meta'
 import { AUDITMAP_PAGE } from './brl-100-versie-3/meta'
 
 // Volgorde en afwerking volgens docs/seo-geo/11-homepage.md: probleem,
-// product, bewijs, regels, handboek, mens, prijs, vragen, actie. Achtergronden
-// strikt afwisselend (#f4f7fa / wit). De handboeksectie (15-10-2026) volgt
-// rijen 30 t/m 36 van 02-feature-factcheck.md: "gebaseerd op BRL 100 v3.0",
-// nooit "goedgekeurd" of Kiwa, toegang alleen Basis/Pro/Enterprise met jaar. Teksten van hero, pijnpunten, features,
+// product, bewijs, regels, mens, prijs, vragen, actie. Achtergronden
+// strikt afwisselend (#f4f7fa / wit). Sinds 10-12-2026 staat de handboeksectie
+// als opvallende donkere band direct onder de hero en de koppelingenstrip
+// (Rudy): het handboek bij een jaarabonnement is het belangrijkste voordeel.
+// Teksten volgen rijen 30 t/m 36 van 02-feature-factcheck.md: "gebaseerd op
+// BRL 100 v3.0", nooit "compleet", "goedgekeurd" of "gecertificeerd"; Kiwa en
+// Bureau Veritas alleen in HANDBOEK.bewijs; toegang alleen Basis/Pro/Enterprise
+// met jaar. Teksten van hero, pijnpunten, features,
 // compliance-kaarten en FAQ zijn in taak 5 en 5b gecontroleerd; alleen de
 // drie oplossingsregels bij de pijnpunten en de introzin bij de features
 // zijn nieuw. Geen Person-schema hier: dat staat op /over/rudy-snel.
 
 const TITLE       = 'Software voor installatiebedrijven'
-const DESCRIPTION = `CRM, digitale werkbonnen, planning en facturatie voor installatiebedrijven in één systeem. Start Snellio ${TRIAL_DAGEN} dagen gratis, zonder betaling.`
+// Meta description, og:description en WebPage.description in één.
+const DESCRIPTION = `CRM, werkbonnen, planning en facturatie voor installatiebedrijven. Bij een jaarabonnement zit je BRL 100 v3.0-handboek erbij. Probeer ${TRIAL_DAGEN} dagen gratis.`
 
 export const metadata: Metadata = buildMetadata({
   title:       `${TITLE} | Snellio`,
@@ -95,13 +100,16 @@ const compliance: { title: string; desc: string; href?: string; linkLabel?: stri
   },
 ]
 
-// Teksten uit 02-feature-factcheck.md, rijen 30 t/m 36.
+// Handboeksectie (Rudy 10-12-2026). Teksten uit 02-feature-factcheck.md,
+// rijen 30 t/m 36 en de rijen over vastzetten en de auditmap-export. De
+// auditmap zelf zit in elk pakket; hier alleen wat het handboek eraan toevoegt.
+const handboekKern =
+  `Je vult je bedrijfsgegevens in. Snellio maakt er een kwaliteitshandboek van met ${HANDBOEK.hoofdstukken} hoofdstukken, gebaseerd op BRL 100 v3.0. Het staat online voor je hele team.`
 const handboekBullets = [
-  `Een kwaliteitshandboek gebaseerd op BRL 100 v3.0, ${HANDBOEK.hoofdstukken} hoofdstukken, ingevuld met je eigen bedrijfsgegevens.`,
-  'Certificaten van je monteurs en je meetmiddelen komen er live uit Snellio in. Je onderaannemers vul je één keer in.',
-  'Online te lezen door elke monteur, ook onderweg, met leesbevestiging per versie. Af te drukken of als PDF op te slaan voor de auditor.',
-  'Met hoofdstukken over brandbare koudemiddelen (R290), TRA, EVD en ATEX, en de registratie uit Verordening (EU) 2024/573.',
-  'Gemaakt door een gecertificeerd installateur die het zelf gebruikt voor zijn eigen BRL 100-certificering.',
+  'Gebaseerd op BRL 100 v3.0, met hoofdstukken over brandbare koudemiddelen (R290), TRA, EVD en ATEX.',
+  'Ingevuld met je eigen bedrijfsgegevens. Certificaten van je monteurs en je meetmiddelen komen er live uit Snellio in.',
+  'Online voor elke monteur, ook onderweg. Monteurs bevestigen per versie dat ze het gelezen hebben.',
+  'Elke versie zet je vast met een ondertekende beleidsverklaring. In de export van je auditmap is het eerste document een kruisverwijzing: per BRL-eis de plek in je handboek.',
 ]
 
 const integraties = ['Mollie', 'Moneybird', 'Exact Online', 'WeFact', 'Google Calendar']
@@ -110,7 +118,7 @@ const founderBadges = ['Snel Airco’s', 'STEK', 'BRL 100', 'Sinds 2017']
 
 const faqs = [
   { question: 'Kan ik mijn data exporteren?',           answer: 'Ja. Als PDF, Excel en CSV, de auditmap als ZIP, en een volledige back-up als ZIP met al je gegevens in CSV en JSON. Je data is van jou.' },
-  { question: 'Hoe lang is de trial?',                  answer: `Probeer ${TRIAL_DAGEN} dagen gratis met alle functies, zonder creditcard of betaalgegevens. Tijdens de proefperiode kies je in Snellio het abonnement dat bij je bedrijf past, vanaf ${fmtEuro(vanaf)} per maand ${BTW.short}, en of je per maand of per jaar betaalt via iDEAL of automatische incasso. Niets loopt stilzwijgend door.` },
+  { question: 'Hoe lang is de trial?',                  answer: `Probeer ${TRIAL_DAGEN} dagen gratis met alle functies, zonder creditcard of betaalgegevens. Het BRL 100-handboek zie je in de proefperiode als voorbeeld. Tijdens de proefperiode kies je in Snellio het abonnement dat bij je bedrijf past, vanaf ${fmtEuro(vanaf)} per maand ${BTW.short}, en of je per maand of per jaar betaalt via iDEAL of automatische incasso. Niets loopt stilzwijgend door.` },
   { question: HANDBOEK.faq.question,                  answer: HANDBOEK.faq.answer },
   { question: 'Wat als ik wil opzeggen?',               answer: 'Eén klik in je dashboard. Geen opzegtermijn na de eerste maand.' },
   { question: 'Hosten jullie in Nederland?',            answer: 'EU-region (Supabase Frankfurt). AVG-conform.' },
@@ -210,8 +218,80 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 3. PIJN-ERKENNING ── */}
-      <section id="herkenbaar" className={`py-20 px-[5%] ${bgLicht}`}>
+      {/* ── 3. BRL 100-HANDBOEK (belangrijkste voordeel, donkere band) ── */}
+      <section id="handboek" className="py-20 px-[5%] bg-[#0f2133] text-white">
+        <div className="mx-auto max-w-6xl grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
+          <div>
+            <p className="font-dm-mono text-[.72rem] uppercase tracking-[.08em] text-[var(--cyan)] mb-3">
+              {HANDBOEK.badge}
+            </p>
+            <h2 className="font-bold tracking-tight text-white leading-[1.12] mb-5" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)' }}>
+              Je BRL 100 v3.0-handboek zit erbij.
+            </h2>
+            <p className="text-white/85 text-[1.05rem] leading-[1.6] max-w-xl mb-6">
+              {handboekKern}
+            </p>
+            <p className="rounded-xl border border-white/15 bg-white/[.07] px-5 py-4 max-w-xl text-white text-[1rem] leading-relaxed mb-5">
+              Een handboek laten maken kost al snel meer dan {fmtEuro(HANDBOEK.waarde)} {BTW.short}.{' '}
+              <strong className="font-semibold">Bij een Snellio-jaarabonnement zit het er gewoon bij.</strong>
+            </p>
+            <p className="flex items-start gap-2.5 max-w-xl text-white font-semibold text-[.95rem] leading-relaxed mb-7">
+              <span className="w-5 h-5 rounded-full bg-[var(--cyan)] text-[#0f2133] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5" aria-hidden="true">✓</span>
+              {HANDBOEK.bewijs}
+            </p>
+            <ul className="flex flex-col gap-3 list-none mb-8">
+              {handboekBullets.map(b => (
+                <li key={b} className="flex items-start gap-3 text-white/85 text-[.95rem] leading-relaxed">
+                  <span className="w-5 h-5 rounded-full bg-[rgba(18,168,122,.25)] text-[#5be0b3] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5" aria-hidden="true">✓</span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3">
+              <Link href={SIGNUP_HREF} className={btnPrimary}>
+                Start {TRIAL_DAGEN} dagen gratis →
+              </Link>
+              <Link
+                href={HANDBOEK.href}
+                className="inline-flex items-center justify-center font-semibold rounded-[10px] border-[1.5px] border-white/45 text-white px-[22px] py-3 hover:bg-white/10 transition-colors text-[.95rem]"
+              >
+                Meer over het handboek
+              </Link>
+            </div>
+            <p className="text-white/65 text-xs leading-relaxed mt-6 max-w-xl">
+              In de proefperiode en bij een maandabonnement zie je een voorbeeld: de inhoudsopgave en het eerste hoofdstuk.{' '}
+              <JaarprijzenLink className="text-white underline underline-offset-2 hover:text-[var(--cyan)]">
+                Bekijk de jaarprijzen
+              </JaarprijzenLink>
+              <br />
+              {HANDBOEK.disclaimer}
+            </p>
+          </div>
+
+          {/* Opbouw van het handboek, als documentkaart */}
+          <div className="rounded-2xl bg-white text-[#0f2133] ring-1 ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,.35)] overflow-hidden">
+            <div className="px-6 py-5 border-b border-[#e4ecf2] bg-[#f9fbfd]">
+              <p className="font-dm-mono text-[.68rem] uppercase tracking-[.08em] text-[var(--accent)]">Kwaliteitshandboek</p>
+              <p className="font-bold text-[#0f2133] text-lg mt-1">Gebaseerd op BRL 100 versie 3.0</p>
+              <p className="text-[#5f7791] text-xs mt-1">{HANDBOEK.hoofdstukken} hoofdstukken in {HANDBOEK.delen.length} delen, met jouw bedrijfsnaam en gegevens</p>
+            </div>
+            <ol className="list-none divide-y divide-[#e4ecf2]">
+              {HANDBOEK.delen.map(deel => (
+                <li key={deel.code} className="flex items-center gap-4 px-6 py-3">
+                  <span className="w-8 h-8 rounded-lg bg-[rgba(0,144,184,.08)] text-[var(--accent)] font-bold text-sm flex items-center justify-center shrink-0">
+                    {deel.code}
+                  </span>
+                  <span className="flex-1 min-w-0 text-[#0f2133] text-[.92rem] font-semibold">{deel.titel}</span>
+                  <span className="text-[#5f7791] text-xs tabular-nums shrink-0">{deel.aantal} hoofdst.</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. PIJN-ERKENNING ── */}
+      <section id="herkenbaar" className={`py-20 px-[5%] ${bgWit}`}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <p className={sectionLabel}>Vertrouwd?</p>
@@ -223,7 +303,7 @@ export default function HomePage() {
             {pijnpunten.map(p => (
               <div
                 key={p.title}
-                className="flex flex-col bg-white border border-[#e4ecf2] rounded-xl p-6 hover:border-[var(--accent)] hover:shadow-[0_2px_8px_rgba(0,144,184,.12)] transition-all"
+                className="flex flex-col bg-[#f9fbfd] border border-[#e4ecf2] rounded-xl p-6 hover:border-[var(--accent)] hover:shadow-[0_2px_8px_rgba(0,144,184,.12)] transition-all"
               >
                 <div className="text-3xl mb-3">{p.icon}</div>
                 <h3 className="font-semibold text-[#0f2133] text-lg mb-2">{p.title}</h3>
@@ -235,8 +315,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 4. WAT SNELLIO DOET (FEATURE-GRID) ── */}
-      <section id="functies" className={`py-20 px-[5%] ${bgWit}`}>
+      {/* ── 5. WAT SNELLIO DOET (FEATURE-GRID) ── */}
+      <section id="functies" className={`py-20 px-[5%] ${bgLicht}`}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <p className={sectionLabel}>Alles in één</p>
@@ -252,7 +332,7 @@ export default function HomePage() {
               <Link
                 key={f.title}
                 href={f.href}
-                className="group flex flex-col bg-[#f9fbfd] border border-[#e4ecf2] rounded-xl p-6 hover:border-[var(--accent)] hover:shadow-[0_2px_8px_rgba(0,144,184,.12)] transition-all"
+                className="group flex flex-col bg-white border border-[#e4ecf2] rounded-xl p-6 hover:border-[var(--accent)] hover:shadow-[0_2px_8px_rgba(0,144,184,.12)] transition-all"
               >
                 <div className="text-2xl mb-3">{f.icon}</div>
                 <h3 className="font-semibold text-[#0f2133] text-base mb-2">{f.title}</h3>
@@ -263,7 +343,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <p className="mt-8 rounded-xl border border-[#e4ecf2] bg-[#f9fbfd] px-5 py-4 text-center text-[#0f2133] text-[.95rem] leading-relaxed">
+          <p className="mt-8 rounded-xl border border-[#e4ecf2] bg-white px-5 py-4 text-center text-[#0f2133] text-[.95rem] leading-relaxed">
             Klaar voor BRL 100 versie 3.0. Je auditmap staat met één klik klaar.{' '}
             <Link href={AUDITMAP_PAGE.path} className="text-[var(--accent)] font-semibold whitespace-nowrap hover:underline">
               Lees hoe het werkt →
@@ -272,8 +352,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 5. MOBIEL-MONTEUR-BLOK ── */}
-      <section id="monteur" className={`py-20 px-[5%] ${bgLicht}`}>
+      {/* ── 6. MOBIEL-MONTEUR-BLOK ── */}
+      <section id="monteur" className={`py-20 px-[5%] ${bgWit}`}>
         <div className="mx-auto max-w-6xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
             <p className={sectionLabel}>Voor de monteur onderweg</p>
@@ -308,8 +388,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. REGELS VAN JOUW VAK ── */}
-      <section id="regels" className={`py-20 px-[5%] ${bgWit}`}>
+      {/* ── 7. REGELS VAN JOUW VAK ── */}
+      <section id="regels" className={`py-20 px-[5%] ${bgLicht}`}>
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <p className={sectionLabel}>Gebouwd voor BRL 100 en Verordening (EU) 2024/573</p>
@@ -321,7 +401,7 @@ export default function HomePage() {
             {compliance.map(c => (
               <div
                 key={c.title}
-                className="flex flex-col bg-[#f9fbfd] border border-[#e4ecf2] rounded-xl p-6"
+                className="flex flex-col bg-white border border-[#e4ecf2] rounded-xl p-6"
               >
                 <h3 className="font-semibold text-[#0f2133] text-base mb-3">{c.title}</h3>
                 <p className="text-[#5f7791] text-sm leading-relaxed">{c.desc}</p>
@@ -332,61 +412,6 @@ export default function HomePage() {
                 )}
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 7. BRL 100-HANDBOEK ── */}
-      <section id="handboek" className={`py-20 px-[5%] ${bgLicht}`}>
-        <div className="mx-auto max-w-6xl grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
-          <div>
-            <p className={sectionLabel}>BRL 100 v3.0</p>
-            <h2 className={`${h2} mb-6`} style={h2Size}>
-              Je BRL 100 v3.0-handboek, altijd actueel en auditklaar.
-            </h2>
-            <ul className="flex flex-col gap-3 list-none mb-7">
-              {handboekBullets.map(b => (
-                <li key={b} className="flex items-start gap-3 text-[#0f2133] text-[.95rem] leading-relaxed">
-                  <span className="w-5 h-5 rounded-full bg-[rgba(18,168,122,.15)] text-[var(--green)] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <p className="inline-flex items-center gap-2 rounded-2xl sm:rounded-full border border-[rgba(18,168,122,.35)] bg-[rgba(18,168,122,.08)] px-3.5 py-1.5 text-sm font-semibold text-[#0b7a58] mb-6">
-              <span aria-hidden="true">✓</span>
-              {HANDBOEK.badge}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <JaarprijzenLink className={btnPrimary}>
-                Bekijk de jaarprijzen
-              </JaarprijzenLink>
-              <Link href={HANDBOEK.href} className="text-[var(--accent)] font-semibold hover:underline text-[.95rem]">
-                Wat staat er in het handboek →
-              </Link>
-            </div>
-            <p className="text-[#5f7791] text-xs leading-relaxed mt-6 max-w-xl">
-              {HANDBOEK.disclaimer}
-            </p>
-          </div>
-
-          {/* Opbouw van het handboek, als documentkaart */}
-          <div className="rounded-2xl bg-white ring-1 ring-[#e4ecf2] shadow-[0_24px_60px_rgba(15,33,51,.12)] overflow-hidden">
-            <div className="px-6 py-5 border-b border-[#e4ecf2] bg-[#f9fbfd]">
-              <p className="font-dm-mono text-[.68rem] uppercase tracking-[.08em] text-[var(--accent)]">Kwaliteitshandboek</p>
-              <p className="font-bold text-[#0f2133] text-lg mt-1">Gebaseerd op BRL 100 versie 3.0</p>
-              <p className="text-[#5f7791] text-xs mt-1">{HANDBOEK.hoofdstukken} hoofdstukken in {HANDBOEK.delen.length} delen, met jouw bedrijfsnaam en gegevens</p>
-            </div>
-            <ol className="list-none divide-y divide-[#e4ecf2]">
-              {HANDBOEK.delen.map(deel => (
-                <li key={deel.code} className="flex items-center gap-4 px-6 py-3">
-                  <span className="w-8 h-8 rounded-lg bg-[rgba(0,144,184,.08)] text-[var(--accent)] font-bold text-sm flex items-center justify-center shrink-0">
-                    {deel.code}
-                  </span>
-                  <span className="flex-1 min-w-0 text-[#0f2133] text-[.92rem] font-semibold">{deel.titel}</span>
-                  <span className="text-[#5f7791] text-xs tabular-nums shrink-0">{deel.aantal} hoofdst.</span>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </section>

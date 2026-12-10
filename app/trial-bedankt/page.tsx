@@ -38,7 +38,7 @@ export default function TrialBedanktPage() {
           </h1>
 
           <p className="text-[var(--text2)] text-base leading-relaxed mb-10">
-            Je account is aangemaakt. Je hebt nu <strong className="text-[var(--text)]">{TRIAL_DAGEN} dagen gratis</strong> toegang tot alle functies. Opzeggen wanneer je wilt.
+            Je account is aangemaakt. Je hebt nu <strong className="text-[var(--text)]">{TRIAL_DAGEN} dagen gratis</strong> toegang tot alle functies. Het BRL 100-handboek zie je in de proefperiode als voorbeeld. Opzeggen wanneer je wilt.
           </p>
 
           {/* Volgende stappen */}

@@ -81,7 +81,10 @@ export default function HomePricing() {
                     </p>
                     <p className="text-[#5f7791] text-xs truncate">{plan.tagline}</p>
                     <p className={`text-[.7rem] mt-0.5 ${handboek.inbegrepen ? 'text-[var(--green)] font-semibold' : 'text-[#5f7791]'}`}>
-                      {handboek.inbegrepen ? '✓ ' : ''}{handboek.tekst}
+                      {handboek.inbegrepen ? '✓ ' : ''}
+                      {/* Mobiel kort, vanaf sm met de waarde (Rudy 10-12-2026). */}
+                      <span className="sm:hidden">{handboek.kort}</span>
+                      <span className="hidden sm:inline">{handboek.tekst}</span>
                     </p>
                   </div>
                   <p className="shrink-0 text-right">

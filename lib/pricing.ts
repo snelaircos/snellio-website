@@ -54,10 +54,15 @@ export function fmtEuro(bedrag: number): string {
 /**
  * Regel over het BRL 100-handboek op een pakketkaart: alleen bij jaarbetaling,
  * voor alle pakketten, ook Enterprise (HANDBOEK, besluit 25-11-2026).
+ * `tekst` noemt de waarde uit HANDBOEK.waarde, bij jaar en bij maand; `kort`
+ * is zonder waarde, voor de compacte prijsrij op mobiel (Rudy 10-12-2026).
  */
-export function handboekRegel(plan: HvacPlan, annual: boolean): { tekst: string; inbegrepen: boolean } {
-  if (!HANDBOEK.pakketten.includes(plan.id)) return { tekst: HANDBOEK.regel.vanafBasis, inbegrepen: false }
+export function handboekRegel(plan: HvacPlan, annual: boolean): { tekst: string; kort: string; inbegrepen: boolean } {
+  if (!HANDBOEK.pakketten.includes(plan.id)) {
+    return { tekst: HANDBOEK.regel.vanafBasis, kort: HANDBOEK.regel.vanafBasis, inbegrepen: false }
+  }
+  const waarde = `waarde ruim ${fmtEuro(HANDBOEK.waarde)}`
   return annual
-    ? { tekst: HANDBOEK.regel.inbegrepen, inbegrepen: true }
-    : { tekst: HANDBOEK.regel.alleenJaar, inbegrepen: false }
+    ? { tekst: `${HANDBOEK.regel.inbegrepen} (${waarde})`, kort: HANDBOEK.regel.inbegrepenKort, inbegrepen: true }
+    : { tekst: `BRL 100-handboek (${waarde}) alleen bij jaarabonnement`, kort: HANDBOEK.regel.alleenJaar, inbegrepen: false }
 }

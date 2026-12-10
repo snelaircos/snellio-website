@@ -167,10 +167,20 @@ export const INBEGREPEN = [
 // het volledige handboek; een maandabonnement, ook Enterprise, en de
 // proefperiode zien een voorbeeld (besluit Rudy 25-11-2026). Moet gelijk lopen met HANDBOEK_PAKKETTEN in
 // lib/handboek/toegang.ts van de app. Formuleringen: rijen 30 t/m 36 van
-// docs/seo-geo/02-feature-factcheck.md. Nooit "goedgekeurd" of Kiwa.
+// docs/seo-geo/02-feature-factcheck.md. Nooit "goedgekeurd", "gecertificeerd",
+// "erkend door" of "partner van". Kiwa en Bureau Veritas alleen in de zin uit
+// `bewijs`, als tekst, zonder logo (Rudy 10-12-2026).
 export const HANDBOEK = {
   pakketten:    ['basis', 'pro', 'enterprise'] as readonly HvacPlanId[],
   hoofdstukken: 57,
+  // Wat een installatiebedrijf kwijt is om een handboek te laten opstellen,
+  // excl. btw. Bron: Rudy betaalde zelf €2.350 excl. btw bij een
+  // certificeringsorganisatie, daarna kwamen nog de certificeringskosten van
+  // Kiwa (akkoord Rudy 10-12-2026). Alleen als "al snel meer dan" of
+  // "waarde ruim".
+  waarde:       2000,
+  // Bewijszin, alleen in deze vorm (Rudy 10-12-2026). Geen tenantnamen.
+  bewijs:       'Handboeken uit Snellio zijn geaccepteerd bij audits van Kiwa en Bureau Veritas.',
   // Indeling uit lib/handboek/delen.ts en content/brl100 van de app (15-10-2026).
   delen: [
     { code: '0', titel: 'Inleiding',                aantal: 2,  voorbeeld: 'Inhoudsopgave, termen en definities' },
@@ -186,6 +196,8 @@ export const HANDBOEK = {
   disclaimer:   'Gebaseerd op BRL 100 v3.0. Het handboek vervangt de beoordeling door je certificerende instelling niet.',
   regel: {
     inbegrepen: 'Inclusief BRL 100 v3.0-handboek',
+    // Compacte prijsrij op de homepage, mobiel: zonder waarde (Rudy 10-12-2026).
+    inbegrepenKort: 'Inclusief BRL 100-handboek',
     alleenJaar: 'BRL 100-handboek alleen bij jaarabonnement',
     vanafBasis: 'BRL 100-handboek vanaf Basis (jaar)',
   },

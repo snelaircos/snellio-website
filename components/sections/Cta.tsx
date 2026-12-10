@@ -24,7 +24,7 @@ export default function Cta() {
           <span className="text-[var(--accent)]">Probeer {TRIAL_DAGEN} dagen gratis.</span>
         </h2>
         <p className="text-[var(--text2)] text-[1.05rem] leading-relaxed mb-10">
-          Binnen 5 minuten aan het werk, zonder betaling of pakketkeuze. Alle functies direct beschikbaar; je abonnement kies je later.
+          Binnen 5 minuten aan het werk, zonder betaling of pakketkeuze. Alle functies staan direct aan. Het BRL 100-handboek zie je als voorbeeld. Je abonnement kies je later.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Button href="/registreren" size="lg">
