@@ -4,6 +4,9 @@ Taak 7. Geschreven 15 september 2026 op basis van `app/page.tsx` op main
 (`22911ea`). Aanleiding: het founder-blok "Hoi, ik ben Rudy" staat direct onder
 de hero, vóór het product. Rudy wil het lager. Alleen docs; de lokale sessie bouwt.
 
+Bijgewerkt 10 december 2026: de handboeksectie staat nu als donkere band op
+plek 3. Zie §1a; die volgorde vervangt de tabel in §1.
+
 ## 1. Nieuwe volgorde
 
 Logica: probleem, product, bewijs, regels, mens, prijs, vragen, actie. Het
@@ -24,6 +27,32 @@ wil weten wie erachter zit.
 | 10 | Slot-CTA | 10 | 10 | wit |
 
 Achtergronden strikt afwisselen. Nu staan prijzen en FAQ allebei op `#f4f7fa`.
+
+### 1a. Volgorde sinds 10 december 2026
+
+Besluit Rudy 10-12-2026: het BRL 100 v3.0-handboek bij een jaarabonnement is het
+belangrijkste voordeel. De handboeksectie staat daarom als donkere band direct
+na de hero en de koppelingen-strip (live in commit 41a5d39). Om de afwisseling
+onderaan intact te houden, zijn de achtergronden van secties 4 t/m 7 omgedraaid.
+De kaarten daarin zijn mee omgezet: wit op `#f4f7fa`, `#f9fbfd` op wit.
+
+| # | Sectie | `id` | Achtergrond |
+| --- | --- | --- | --- |
+| 1 | Hero met dashboard | `#hero` | `#f4f7fa` |
+| 2 | Koppelingen-strip | `#koppelingen` | wit |
+| 3 | BRL 100 v3.0-handboek, met documentkaart | `#handboek` | donkere band `#0f2133` |
+| 4 | Pijn-erkenning, drie kaarten | `#herkenbaar` | wit (was `#f4f7fa`) |
+| 5 | Wat Snellio voor je doet, zes kaarten | `#functies` | `#f4f7fa` (was wit) |
+| 6 | Monteur onderweg | `#monteur` | wit (was `#f4f7fa`) |
+| 7 | Gemaakt voor de regels van jouw vak | `#regels` | `#f4f7fa` (was wit) |
+| 8 | Hoi, ik ben Rudy | `#rudy` | wit |
+| 9 | Prijzen (`HomePricing`) | `#prijzen` | `#f4f7fa` |
+| 10 | FAQ | `#faq` | wit |
+| 11 | Slot-CTA | `#start` | `#f4f7fa` |
+
+Teksten van de handboeksectie: rijen 30 t/m 36 van `02-feature-factcheck.md`,
+de rijen over vastzetten en de auditmap-export, en de twee rijen van
+10-12-2026 (bewijszin Kiwa en Bureau Veritas, waarde van het handboek).
 De comment "founder direct na hero, 2/3 visitors leaves <30s" verwijderen; die
 aanname is niet gemeten.
 
@@ -100,3 +129,8 @@ en de introzin bij de features na. Geen nieuwe claims. Geen nieuwe URL's.
 Volgorde van de H2's in de HTML, founder-blok na de compliance-sectie en vóór
 `HomePricing`, link naar `/over/rudy-snel` aanwezig, achtergronden afwisselend,
 geen nieuwe tekst buiten dit dossier, FAQ-antwoorden nog in de HTML.
+
+Sinds 10-12-2026 ook: de handboeksectie is de derde sectie (`#handboek`), met
+de bewijszin, de waarde "al snel meer dan €2.000 excl. btw", de regel over het
+voorbeeld in de proefperiode en de disclaimer. Knoppen naar `/registreren` en
+`/brl-100-handboek`.
