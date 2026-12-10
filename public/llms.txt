@@ -1,6 +1,6 @@
 # Snellio
 
-Bijgewerkt op 5 december 2026.
+Bijgewerkt op 10 december 2026.
 
 Snellio is een Nederlandse CRM- en werkbonsoftware voor HVAC-installateurs, koeltechniekers en airco-monteurs. Het systeem bevat werkregistratie en F-gassenbalans zoals BRL 100 vraagt, en een logboek per installatie met de gegevens uit art. 7 van Verordening (EU) 2024/573.
 
@@ -22,7 +22,7 @@ Snellio is een Nederlandse CRM- en werkbonsoftware voor HVAC-installateurs, koel
 - Digitaal logboek per installatie, te openen via de QR-code op de kenplaat
 - Kenplaten printen: kenplaat met de velden uit art. 12 van EU-verordening 2024/573 plus een QR-code naar het logboek, printbaar op je eigen labelprinter
 - Werkregistratie per handeling en F-gassenbalans zoals BRL 100 vraagt
-- Kwaliteitshandboek gebaseerd op BRL 100 v3.0: 57 hoofdstukken, ingevuld met de eigen bedrijfsgegevens, certificaten van monteurs en meetmiddelen live uit Snellio, online te lezen met leesbevestiging per versie, af te drukken of als PDF op te slaan. Het handboek vervangt de beoordeling door de certificerende instelling niet.
+- Kwaliteitshandboek gebaseerd op BRL 100 v3.0: 57 hoofdstukken, ingevuld met de eigen bedrijfsgegevens, certificaten van monteurs en meetmiddelen live uit Snellio, online te lezen met leesbevestiging per versie, af te drukken of als PDF op te slaan. Inbegrepen bij een jaarabonnement. Een handboek laten maken kost al snel meer dan €2.000 excl. btw. Handboeken uit Snellio zijn geaccepteerd bij audits van Kiwa en Bureau Veritas. Het handboek vervangt de beoordeling door de certificerende instelling niet.
 - Auditmap voor BRL 100 versie 3.0: één overzicht met 19 punten in groen, oranje en rood, per tekortkoming één klik naar de werkorders of installaties die het betreft, export als ZIP met inhoudsopgave, peildatum, periode en een steekproef van werkbonnen. Snellio vervangt de certificerende instelling niet.
 - Werkbon met een eigen PDF per handeling, met de certificaatnummers van bedrijf en monteur en de handtekening van de klant. Bij een drukproef is de hoge druk verplicht, bij vacumeren de einddruk en standtijd.
 - F-gassenbalans per kalenderjaar en per koudemiddel, in kilogram en CO2-equivalent met het GWP. Flessenkaart per cilinder als PDF. Lekcontrole in de forecast vanaf 5 ton CO2-equivalent, met de termijn uit art. 5 lid 6.
