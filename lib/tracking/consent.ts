@@ -12,6 +12,7 @@
 // verward. Voor gtag geldt zonder keuze de default: alles denied.
 
 import { TRACKING } from './config'
+import { zetPaginaLocatie } from './paginalocatie'
 
 export type ConsentState  = 'granted' | 'denied'
 /** Keuze zoals opgeslagen, plus 'unknown' zolang de bezoeker niets koos. */
@@ -84,6 +85,9 @@ export function applyConsent(state: ConsentState): void {
       window.dataLayer!.push(arguments as unknown as unknown[])
     }
   }
+  // Eerst het paginaadres goedzetten: met toestemming volledig (Google moet de
+  // gclid uit het adres kunnen lezen), anders zonder klik-ID's.
+  zetPaginaLocatie(state === 'granted')
   window.gtag('consent', 'update', {
     ad_storage:         state,
     ad_user_data:       state,

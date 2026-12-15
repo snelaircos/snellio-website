@@ -37,6 +37,12 @@ export default function GoogleTag() {
     wait_for_update: 500
   });
   window.gtag('set', 'ads_data_redaction', g === 'denied');
+  // Paginaadres zonder klik-ID's zolang er geen toestemming is (lib/tracking/paginalocatie.ts).
+  try {
+    var u = new URL(window.location.href), weg = false;
+    if (g !== 'granted') ['gclid', 'gbraid', 'wbraid'].forEach(function (k) { if (u.searchParams.has(k)) { u.searchParams.delete(k); weg = true; } });
+    window.gtag('set', 'page_location', weg ? u.toString() : window.location.href);
+  } catch (e) {}
   window.gtag('set', 'url_passthrough', true);
   window.gtag('js', new Date());
   ${aw  ? `window.gtag('config', '${aw}', { allow_enhanced_conversions: true });` : ''}

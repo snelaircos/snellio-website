@@ -8,6 +8,9 @@ import { readConsent, applyConsent } from '@/lib/tracking'
 // granted) of alleen noodzakelijk (alles denied). De keuze gaat via
 // applyConsent() naar gtag ('consent','update') en naar de cookie
 // `snellio_consent` op .snellio.nl, zodat app.snellio.nl dezelfde keuze ziet.
+//
+// Op desktop linksonder: rechtsonder staat de WhatsApp-knop (WhatsAppButton,
+// md:bottom-6 md:right-6), die mag de banner niet bedekken (Rudy 15-12-2026).
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
 
@@ -28,7 +31,7 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie-instellingen"
-      className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-sm z-[999] bg-[var(--navy3)] border border-[var(--border)] rounded-2xl p-5 shadow-[0_8px_40px_rgba(15,33,51,.12)]"
+      className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:bottom-6 md:max-w-sm z-[999] bg-[var(--navy3)] border border-[var(--border)] rounded-2xl p-5 shadow-[0_8px_40px_rgba(15,33,51,.12)]"
     >
       <p className="font-semibold text-[var(--text)] text-sm mb-1.5">Wij gebruiken cookies 🍪</p>
       <p className="text-[var(--muted2)] text-xs leading-relaxed mb-4">

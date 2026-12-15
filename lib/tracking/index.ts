@@ -22,6 +22,7 @@
 
 import { TRACKING, sendTo, type ConversionEvent } from './config'
 import { sha256EmailVoorGoogle } from './enhanced'
+import { paginaLocatie, zetPaginaLocatie, bewaakFormulierDoelen } from './paginalocatie'
 import { readConsent, consentStatus, applyConsent, onConsentChange, adsConsentGranted, type ConsentState, type ConsentStatus } from './consent'
 import {
   captureContext, getContext, captureAttribution, getAttribution, attributionForServer, promoteAttributionOnConsent, hasClickId,
@@ -398,7 +399,7 @@ export function trackPageView(path: string): void {
   gtag('event', 'page_view', {
     send_to:       TRACKING.ga4Id,
     page_path:     path,
-    page_location: window.location.href,
+    page_location: paginaLocatie(consentStatus() === 'granted'),
     page_title:    document.title,
   })
   log('page_view', { path })
@@ -420,6 +421,10 @@ export function initTracking(): void {
 
   const context     = captureContext()
   const attribution = captureAttribution()
+  // Bij elke routewissel: paginaadres voor Google, zonder klik-ID's zolang er
+  // geen toestemming is (zie ./paginalocatie).
+  zetPaginaLocatie(consentStatus() === 'granted')
+  bewaakFormulierDoelen(() => consentStatus() === 'granted')
   if (!consentListenerRegistered) { promoteAttributionOnConsent(); consentListenerRegistered = true }
 
   log('init', {

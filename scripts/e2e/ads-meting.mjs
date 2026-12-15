@@ -118,6 +118,8 @@ async function scenarioAanmelding(naam, consent, { direct = false } = {}) {
     check(`${naam}: klikmoment gaat mee`, typeof attr.attribution_captured_at === 'string')
     check(`${naam}: enhanced conversions alleen gehasht`, ud.length === 1 && ud[0][2]?.sha256_email_address === sha('jane2etest@gmail.com') && Object.keys(ud[0][2]).length === 1, ud)
     check(`${naam}: attributiecookie snellio_attr gezet (na toestemming)`, namen.includes('snellio_attr'))
+    check(`${naam}: Google kon de klik koppelen na toestemming op de landingspagina (_gcl_aw)`, namen.includes('_gcl_aw'))
+    check(`${naam}: met toestemming krijgt GA4 het volledige adres (gclid in dl)`, afgebroken.some(a => /google-analytics\.com|analytics\.google\.com/.test(a.url) && decodeURIComponent(a.url).includes('gclid=E2E_GCLID_123')))
     check(`${naam}: gtag.js geladen en conversie bevestigd (sent)`, gtagGeladen() && rapport.result === 'sent', rapport)
     const hash = sha('jane2etest@gmail.com'), hash64 = Buffer.from(hash, 'hex').toString('base64url')
     const metEm = pings.filter(a => /[?&]em=/.test(a.url) || /(^|&)em=/.test(a.body))
@@ -135,15 +137,15 @@ async function scenarioAanmelding(naam, consent, { direct = false } = {}) {
     check(`${naam}: geen advertentie-/analysecookies zonder toestemming`, advCookies.length === 0, advCookies)
     check(`${naam}: conversie wel verstuurd als cookieloze ping (gtag geladen)`, gtagGeladen() && rapport.result === 'sent', rapport)
     check(`${naam}: ping is cookieloos (gcs=G100)`, pings.length > 0 && pings.every(a => a.url.includes('gcs=G100')), pings.map(a => a.url.match(/gcs=[^&]*/)?.[0]))
-    // ads_data_redaction belooft: geen klik-ID in verzoeken van Google Ads/Floodlight.
-    // GA4 (google-analytics.com) stuurt in cookieloze pings wel het paginaadres
-    // (dl) mee, dus ook een gclid die in de URL staat: standaard Consent Mode-
-    // gedrag, apart gemeld als BEVINDING.
+    // Zonder toestemming geen klik-ID in enig verzoek naar Google: Ads redigeert
+    // zelf (gclid=0), en het paginaadres (page_location → dl) gaat zonder
+    // klik-ID's mee, ook naar GA4 (lib/tracking/paginalocatie.ts).
     const isGa4 = u => /google-analytics\.com|analytics\.google\.com/.test(new URL(u).host)
-    const lekAll = afgebroken.filter(a => (a.url + a.body).includes('E2E_GCLID_123'))
-    const lek = lekAll.filter(a => !isGa4(a.url))
-    check(`${naam}: gclid in geen enkel Google Ads-verzoek (geredigeerd, gclid=0)`, lek.length === 0, lek.map(a => a.url.slice(0, 120)))
-    if (lekAll.length) console.log(`       BEVINDING: ${lekAll.length} GA4-verzoek(en) met de gclid in het paginaadres (dl)`)
+    const lek = afgebroken.filter(a => (a.url + a.body).includes('E2E_GCLID_123'))
+    check(`${naam}: gclid in geen enkel Google Ads-verzoek (geredigeerd)`, !lek.some(a => !isGa4(a.url)), lek.filter(a => !isGa4(a.url)).map(a => a.url.slice(0, 120)))
+    check(`${naam}: gclid ook niet in GA4 (paginaadres zonder klik-ID's)`, !lek.some(a => isGa4(a.url)), lek.filter(a => isGa4(a.url)).map(a => a.url.slice(0, 160)))
+    if (process.env.E2E_TOON) for (const l of lek) { const u = new URL(l.url); for (const [k, v] of u.searchParams) if (v.includes('E2E_GCLID_123')) console.log('       LEK', u.host, k, '=', v.slice(0, 140)); if (l.body.includes('E2E_GCLID_123')) for (const regel of l.body.split('\n')) if (regel.includes('E2E_GCLID_123')) console.log('       LEK-BODY', decodeURIComponent(regel).match(/(^|&)[^=&]+=[^&]*E2E_GCLID_123[^&]*/g)) }
+    check(`${naam}: GA4 kreeg wel pings (cookieloos)`, afgebroken.some(a => isGa4(a.url) && a.url.includes('gcs=G100')))
     if (process.env.E2E_TOON) for (const l of lek) { const u = new URL(l.url); for (const [k, v] of u.searchParams) if (v.includes('E2E_GCLID_123')) console.log('       LEK', u.host + u.pathname, k, '=', v.slice(0, 160)); if (l.body.includes('E2E_GCLID_123')) console.log('       LEK-BODY', l.body.slice(0, 300)) }
     check(`${naam}: geen automatische formuliergegevens (form-data) naar Google`, !afgebroken.some(a => a.url.includes('/form-data/')))
     check(`${naam}: geen em= in enige ping`, !afgebroken.some(a => /[?&]em=/.test(a.url) || /(^|&)em=/.test(a.body)))
@@ -211,6 +213,27 @@ await scenarioZonderConversie('F. honeypot-antwoord (ok zonder user_id)', { stat
   check('H: op het demo-label', conv[0]?.[2]?.send_to === `${ADS_ID}/${DEMO_LABEL}`, conv[0]?.[2]?.send_to)
   check('H: transaction_id whatsapp_…', /^whatsapp_/.test(conv[0]?.[2]?.transaction_id ?? ''))
   check('H: demo-ping geprobeerd (afgebroken)', afgebroken.some(a => isConversiePing(a.url) && a.url.includes(DEMO_LABEL)))
+  await ctx.close()
+}
+
+// I. Cookiebanner bedekt de WhatsApp-knop niet (desktop); mobiel alleen gemeld.
+for (const [naam, vp, hard] of [['desktop 1280x800', { width: 1280, height: 800 }, true], ['desktop 1920x1080', { width: 1920, height: 1080 }, true], ['mobiel 390x844', { width: 390, height: 844 }, false]]) {
+  console.log(`\n== I. banner en WhatsApp-knop, ${naam}`)
+  const { ctx } = await nieuweContext(okAntwoord)
+  const page = await ctx.newPage()
+  await page.setViewportSize(vp)
+  await page.goto(`${BASE}/`)
+  const banner = page.getByRole('dialog', { name: 'Cookie-instellingen' })
+  await banner.waitFor({ timeout: 5000 })
+  const wa = page.getByRole('link', { name: 'Stuur een WhatsApp-bericht' })
+  const vrij = await wa.evaluate(el => { const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!t && (t === el || el.contains(t)) })
+  const bb = await banner.boundingBox(), wb = await wa.boundingBox()
+  const overlap = !!bb && !!wb && bb.x < wb.x + wb.width && wb.x < bb.x + bb.width && bb.y < wb.y + wb.height && wb.y < bb.y + bb.height
+  if (hard) {
+    check(`I ${naam}: WhatsApp-knop klikbaar terwijl de banner open staat`, vrij)
+    check(`I ${naam}: banner en knop overlappen niet`, !overlap, { bb, wb })
+  } else console.log(`       mobiel: knop ${vrij ? 'vrij' : 'bedekt door de banner'} (alleen gemeld)`)
+  await page.screenshot({ path: `${process.env.E2E_SCREENSHOTS || '/tmp'}/banner-${vp.width}.png` }).catch(() => {})
   await ctx.close()
 }
 
