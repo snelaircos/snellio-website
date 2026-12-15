@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { rateLimit, clientIp, emailDomein } from '@/lib/rate-limit'
 import { VOORWAARDEN } from '@/lib/constants'
-import { verwerkAttributie, CLICK_KEYS } from '@/lib/tracking/server-attribution'
+import { verwerkAttributie, splitsKlikId, CLICK_KEYS } from '@/lib/tracking/server-attribution'
 
 const LANDEN = ['NL', 'BE', 'overig']
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -83,12 +83,16 @@ export async function POST(req: NextRequest) {
   //  - marketingattributie (utm's, landing van de klik) als die er is;
   //  - click-id's (gclid/gbraid/wbraid) uitsluitend bij consent_ads granted,
   //    ook server-side afgedwongen, zodat een oude of gemanipuleerde client
-  //    ze niet zonder consent kan laten opslaan.
+  //    ze niet zonder consent kan laten opslaan. Die gaan NIET in de metadata
+  //    (zichtbaar en wijzigbaar voor de tenant) maar in aanmelding_klik_id,
+  //    zie stap 2b.
   // consent_ads is 'granted' | 'denied' | 'unknown' (nooit gekozen); een
   // oudere client stuurt nog een boolean, die wordt vertaald.
   const attributie = verwerkAttributie(body.attributie)
+  const { metadata: attributieMeta, klikId } = splitsKlikId(attributie)
+  const userMetadata = { company_name: bedrijfsnaam, bron: 'snellio.nl', voorwaarden_akkoord: akkoordLog, attributie: attributieMeta }
   const { data: created, error: authErr } = await supabase.auth.admin.createUser({
-    email, password, email_confirm: true, user_metadata: { company_name: bedrijfsnaam, bron: 'snellio.nl', voorwaarden_akkoord: akkoordLog, attributie },
+    email, password, email_confirm: true, user_metadata: userMetadata,
   })
   if (authErr || !created.user) {
     if (authErr?.message?.toLowerCase().includes('already')) return NextResponse.json({ error: 'Dit e-mailadres is al geregistreerd. Log in met je bestaande account.', code: 'email_exists' }, { status: 409 })
@@ -111,6 +115,24 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Account aanmaken mislukt. Probeer het opnieuw of mail info@snellio.nl.' }, { status: 500 })
   }
 
+  // 2b. Klik-ID (alleen met toestemming) in de eigen tabel, met de aanmelddatum.
+  // Nooit fataal: de tenant bestaat al. Lukt het niet (bv. migratie 20261094
+  // nog niet gedraaid), dan gaat de klik-ID zoals vóór 15-12-2026 mee in de
+  // metadata, zodat hij niet verloren gaat.
+  let klikIdOpslag: 'geen' | 'tabel' | 'metadata' | 'mislukt' = 'geen'
+  if (klikId) {
+    const { error: kErr } = await supabase.from('aanmelding_klik_id').insert({
+      user_id: userId, ...klikId, aanmeld_op: nu.toISOString(), consent_ads: 'granted', bron: 'snellio.nl',
+    })
+    if (!kErr) klikIdOpslag = 'tabel'
+    else {
+      console.warn('[aanmelden] aanmelding_klik_id insert mislukt, terugval op metadata:', kErr.message)
+      const { error: uErr } = await supabase.auth.admin.updateUserById(userId, { user_metadata: { ...userMetadata, attributie } })
+      klikIdOpslag = uErr ? 'mislukt' : 'metadata'
+      if (uErr) console.error('[aanmelden] klik-ID ook niet in metadata:', uErr.message)
+    }
+  }
+
   // 3. Hoofdaccount = eerste monteur (rol admin), anders kan Starter/Basis geen monteur toevoegen.
   const { error: mErr } = await supabase.from('monteurs').insert({
     bedrijf_user_id: userId, user_id: userId, naam: bedrijfsnaam, email, rol: 'admin', actief: true, invite_status: 'active', kleur: '#0090b8',
@@ -126,7 +148,7 @@ export async function POST(req: NextRequest) {
   // client (/api/tracking/conversie-resultaat) te leggen via de user-suffix.
   console.info('[aanmelden] tenant aangemaakt', JSON.stringify({
     at: new Date().toISOString(), user_suffix: userId.slice(-6), consent_ads: attributie.consent_ads,
-    click_id: CLICK_KEYS.some(k => k in attributie), utm: 'utm_source' in attributie,
+    click_id: CLICK_KEYS.some(k => k in attributie), klik_id_opslag: klikIdOpslag, utm: 'utm_source' in attributie,
     first_landing_page: attributie.first_landing_page ?? null, first_referrer: attributie.first_referrer ?? null,
   }))
 

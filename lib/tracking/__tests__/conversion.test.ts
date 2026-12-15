@@ -54,7 +54,7 @@ describe('trackGoogleAdsConversion — dedupe pas na event_callback', () => {
     expect(localStorage.getItem(KEY)).not.toBeNull()
     expect(g.conversions()).toHaveLength(1)
     const params = g.conversions()[0][2] as Params
-    expect(params.send_to).toBe('AW-18058139346/SuNcCLS1xK4cENKt5aJD')
+    expect(params.send_to).toBe('AW-TEST/TRIAL-LABEL')
     expect(params.transaction_id).toBe('signup_u1')
     expect('value' in params).toBe(false)
     expect('currency' in params).toBe(false)

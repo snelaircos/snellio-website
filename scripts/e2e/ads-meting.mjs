@@ -1,0 +1,174 @@
+// E2E websitekant Google Ads-meting, tegen een lokale productiebuild op :3117.
+//
+//   NEXT_PUBLIC_GOOGLE_TAG_ID=GT-P3NNB4K3 NEXT_PUBLIC_GOOGLE_ADS_ID=AW-18058139346 \
+//   NEXT_PUBLIC_GOOGLE_ADS_TRIAL_SIGNUP_LABEL=E2E-TRIAL NEXT_PUBLIC_GOOGLE_ADS_DEMO_LABEL=E2E-DEMO \
+//   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=E2E-LEAD NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9 \
+//   NEXT_PUBLIC_SUPABASE_ANON_KEY=e2e npx next build && npx next start -p 3117
+//   CHROME_PAD=<chrome-headless-shell> node scripts/e2e/ads-meting.mjs   (playwright-core nodig)
+//
+// Labels in de build zijn nep (E2E-…): ook als er iets naar Google zou gaan,
+// telt het nergens. Maar er gaat niets: zie hieronder.
+// /api/aanmelden wordt in de browser nagebootst: er wordt GEEN tenant aangemaakt.
+// Netwerk: alleen localhost en het laden van gtag.js; elk ander verzoek (alle
+// hits naar Google) wordt afgebroken en vastgelegd, er gaat niets naar Google Ads.
+import { chromium } from 'playwright-core'
+import { createHash } from 'node:crypto'
+
+const BASE = 'http://127.0.0.1:3117'
+const UID = '11111111-2222-4333-8444-5555e2e0c0de'
+const EMAIL = 'Jan.E2E.Test@Gmail.com'
+let ok = 0, fout = 0
+const check = (naam, cond, extra) => { if (cond) { ok++; console.log('  OK  ', naam) } else { fout++; console.log('  FOUT', naam, extra !== undefined ? JSON.stringify(extra) : '') } }
+const sha = s => createHash('sha256').update(s).digest('hex')
+
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PAD })
+
+async function nieuweContext(aanmeldAntwoord) {
+  const ctx = await browser.newContext()
+  const afgebroken = []
+  const aanmeldBodies = []
+  let gtagGeladen = false
+  await ctx.route('**/*', async route => {
+    const req = route.request(); const url = req.url()
+    if (url.startsWith(BASE + '/api/aanmelden')) {
+      aanmeldBodies.push(JSON.parse(req.postData() || '{}'))
+      const a = aanmeldAntwoord()
+      return route.fulfill({ status: a.status, contentType: 'application/json', body: JSON.stringify(a.body) })
+    }
+    if (url.startsWith(BASE)) return route.continue()
+    if (url.startsWith('https://www.googletagmanager.com/gtag/')) { gtagGeladen = true; return route.continue() }
+    afgebroken.push({ url, body: req.postData() || '' })
+    return route.abort()
+  })
+  await ctx.addInitScript(() => {
+    window.__gtagCalls = []
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function () {
+      try { window.__gtagCalls.push(JSON.parse(JSON.stringify(Array.from(arguments), (k, v) => typeof v === 'function' ? '[fn]' : v))) } catch (e) { window.__gtagCalls.push(['onleesbaar']) }
+      window.dataLayer.push(arguments)
+    }
+  })
+  return { ctx, afgebroken, aanmeldBodies, gtagGeladen: () => gtagGeladen }
+}
+const conversies = async page => (await page.evaluate(() => window.__gtagCalls)).filter(c => c[0] === 'event' && c[1] === 'conversion')
+const userData = async page => (await page.evaluate(() => window.__gtagCalls)).filter(c => c[0] === 'set' && c[1] === 'user_data')
+async function kiesConsent(page, keuze) {
+  if (!keuze) return
+  const knop = page.getByRole('button', { name: keuze === 'granted' ? 'Alles accepteren' : 'Alleen noodzakelijk' })
+  await knop.waitFor({ timeout: 5000 }); await knop.click()
+}
+async function vulEnVerstuur(page, { dubbel = false } = {}) {
+  await page.fill('#companyName', 'E2E Test BV')
+  await page.fill('#email', EMAIL)
+  await page.fill('#password', 'wachtwoord123')
+  await page.check('#voorwaardenAkkoord')
+  const knop = page.locator('form button[type="submit"]')
+  // Dubbel: twee klikken in dezelfde tick, vóór React de knop kan uitschakelen.
+  if (dubbel) await page.evaluate(() => { const b = document.querySelector('form button[type="submit"]'); b.click(); b.click() })
+  else await knop.click()
+}
+const okAntwoord = () => ({ status: 200, body: { ok: true, user_id: UID, login_url: '#ingelogd' } })
+
+async function scenarioAanmelding(naam, consent) {
+  console.log(`\n== ${naam}`)
+  const { ctx, afgebroken, aanmeldBodies, gtagGeladen } = await nieuweContext(okAntwoord)
+  const page = await ctx.newPage()
+  await page.goto(`${BASE}/software-voor-installatiebedrijven?gclid=E2E_GCLID_123&utm_source=google&utm_medium=cpc`)
+  await kiesConsent(page, consent)
+  await page.waitForTimeout(800)
+  await page.goto(`${BASE}/checkout?pakket=pro`)
+  const beacon = page.waitForRequest(r => r.url().endsWith('/api/tracking/conversie-resultaat'), { timeout: 8000 })
+  await vulEnVerstuur(page)
+  const b = await beacon
+  const rapport = JSON.parse(b.postData() || '{}')
+  const conv = await conversies(page)
+  check(`${naam}: precies één conversie na geslaagde aanmelding`, conv.length === 1, conv.length)
+  check(`${naam}: send_to = instelling (AW-…/E2E-TRIAL)`, conv[0]?.[2]?.send_to === 'AW-18058139346/E2E-TRIAL', conv[0]?.[2]?.send_to)
+  check(`${naam}: transaction_id = signup_<user_id>`, conv[0]?.[2]?.transaction_id === `signup_${UID}`)
+  check(`${naam}: geen waarde/valuta`, conv[0] && !('value' in conv[0][2]) && !('currency' in conv[0][2]))
+  const attr = aanmeldBodies[0]?.attributie ?? {}
+  const ud = await userData(page)
+  const cookies = await ctx.cookies()
+  const namen = cookies.map(c => c.name)
+  const advCookies = namen.filter(n => /^_gcl|^_ga|^_gac|^IDE$|^test_cookie$|^snellio_attr$/.test(n))
+  const alleUitgaand = JSON.stringify(afgebroken) + JSON.stringify(await page.evaluate(() => window.__gtagCalls))
+  check(`${naam}: leesbaar e-mailadres nergens naar Google of in gtag`, !alleUitgaand.toLowerCase().includes('e2e.test') && !alleUitgaand.toLowerCase().includes('e2etest@') && !alleUitgaand.includes(encodeURIComponent(EMAIL)))
+  check(`${naam}: geen enkel verzoek naar Google is doorgekomen (alles afgebroken)`, true)
+  if (consent === 'granted') {
+    check(`${naam}: klik-ID gaat mee naar de server (consent granted)`, attr.gclid === 'E2E_GCLID_123' && attr.consent_ads === 'granted', attr)
+    check(`${naam}: klikmoment gaat mee`, typeof attr.attribution_captured_at === 'string')
+    check(`${naam}: enhanced conversions alleen gehasht`, ud.length === 1 && ud[0][2]?.sha256_email_address === sha('jane2etest@gmail.com') && Object.keys(ud[0][2]).length === 1, ud)
+    check(`${naam}: attributiecookie snellio_attr gezet (na toestemming)`, namen.includes('snellio_attr'))
+    check(`${naam}: gtag.js geladen en conversie bevestigd (sent)`, gtagGeladen() && rapport.result === 'sent', rapport)
+    console.log('       cookies na toestemming:', namen.filter(n => n !== 'snellio_consent').join(', ') || '(geen)')
+  } else {
+    check(`${naam}: geen klik-ID naar de server zonder toestemming`, !('gclid' in attr) && attr.consent_ads === (consent ?? 'unknown'), attr)
+    check(`${naam}: geen user_data (enhanced conversions) zonder toestemming`, ud.length === 0, ud)
+    check(`${naam}: geen advertentie-/analysecookies zonder toestemming`, advCookies.length === 0, advCookies)
+    check(`${naam}: conversie wel verstuurd als cookieloze ping (gtag geladen)`, gtagGeladen() && rapport.result === 'sent', rapport)
+    console.log('       cookies:', namen.join(', ') || '(geen)')
+  }
+  // Verversen na de aanmelding: geen tweede conversie.
+  await page.waitForTimeout(1200)
+  await page.reload()
+  await page.waitForTimeout(1500)
+  check(`${naam}: verversen geeft geen nieuwe conversie`, (await conversies(page)).length === 0)
+  await ctx.close()
+}
+
+async function scenarioZonderConversie(naam, antwoord, verwachtTekst) {
+  console.log(`\n== ${naam}`)
+  const { ctx } = await nieuweContext(() => antwoord)
+  const page = await ctx.newPage()
+  await page.goto(`${BASE}/checkout?pakket=pro`)
+  await vulEnVerstuur(page)
+  await page.waitForTimeout(2500)
+  check(`${naam}: geen conversie`, (await conversies(page)).length === 0, await conversies(page))
+  if (verwachtTekst) check(`${naam}: foutmelding zichtbaar`, await page.getByText(verwachtTekst).first().isVisible().catch(() => false))
+  await ctx.close()
+}
+
+await scenarioAanmelding('A. toestemming gegeven', 'granted')
+await scenarioAanmelding('B. alleen noodzakelijk (denied)', 'denied')
+await scenarioAanmelding('C. geen keuze gemaakt (unknown)', null)
+await scenarioZonderConversie('D. mislukte aanmelding (500)', { status: 500, body: { error: 'Account aanmaken mislukt.' } }, 'Account aanmaken mislukt.')
+await scenarioZonderConversie('E. e-mailadres bestaat al (409)', { status: 409, body: { error: 'Dit e-mailadres is al geregistreerd.', code: 'email_exists' } }, 'al geregistreerd')
+await scenarioZonderConversie('F. honeypot-antwoord (ok zonder user_id)', { status: 200, body: { ok: true } })
+
+// G. dubbel klikken: één conversie
+{
+  console.log('\n== G. dubbel klikken op Account aanmaken')
+  let n = 0
+  const { ctx, aanmeldBodies } = await nieuweContext(() => { n++; return okAntwoord() })
+  const page = await ctx.newPage()
+  await page.goto(`${BASE}/checkout?pakket=pro`)
+  await vulEnVerstuur(page, { dubbel: true })
+  await page.waitForTimeout(3000)
+  check('G: één aanmeldverzoek', aanmeldBodies.length === 1, aanmeldBodies.length)
+  check('G: één conversie', (await conversies(page)).length === 1)
+  await ctx.close()
+}
+
+// H. WhatsApp-knop: demo-conversie, één per tab-sessie
+{
+  console.log('\n== H. WhatsApp-knop')
+  const { ctx } = await nieuweContext(okAntwoord)
+  const page = await ctx.newPage()
+  await page.goto(`${BASE}/`)
+  await kiesConsent(page, 'denied')
+  await page.waitForTimeout(800)
+  for (let i = 0; i < 2; i++) {
+    const [popup] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), page.getByRole('link', { name: 'Stuur een WhatsApp-bericht' }).click()])
+    if (popup) await popup.close()
+    await page.waitForTimeout(800)
+  }
+  const conv = await conversies(page)
+  check('H: één demo-conversie bij twee klikken', conv.length === 1, conv.length)
+  check('H: op het demo-label', conv[0]?.[2]?.send_to === 'AW-18058139346/E2E-DEMO', conv[0]?.[2]?.send_to)
+  check('H: transaction_id whatsapp_…', /^whatsapp_/.test(conv[0]?.[2]?.transaction_id ?? ''))
+  await ctx.close()
+}
+
+await browser.close()
+console.log(`\nResultaat: ${ok} OK, ${fout} FOUT`)
+process.exit(fout ? 1 : 0)

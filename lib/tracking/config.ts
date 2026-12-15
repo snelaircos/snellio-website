@@ -1,9 +1,9 @@
 // Centrale tracking-configuratie. Alle ID's en Google Ads-conversielabels
 // komen uit NEXT_PUBLIC_* env-variabelen (build-time ingelijnd door Next.js).
-//
-// De fallbacks zijn de op 2026-09-06 geverifieerde productie-waarden (voorheen
-// hardcoded in lib/gtag.ts). Ze staan hier bewust zodat een vergeten env de
-// meting niet stilletjes uitzet; de env op de VPS is leidend.
+// Er staan GEEN ID's of labels in de code (Rudy 15-12-2026): de instelling
+// staat in de .env.local op de VPS (/var/www/snellio). Ontbreekt een waarde,
+// dan gaat die meting niet uit (no_label), er wordt niets verzonnen. Een
+// nieuw label = de env op de VPS aanpassen en de site opnieuw bouwen.
 //
 // Placeholders (X-reeksen, 'HIER', 'invullen') gelden als NIET geconfigureerd.
 
@@ -24,20 +24,22 @@ export type ConversionEvent =
 
 export const TRACKING = {
   // Geconsolideerde Google Tag (loader). Bevat AW + GA4 als bestemmingen.
-  googleTagId: env(process.env.NEXT_PUBLIC_GOOGLE_TAG_ID, 'GT-P3NNB4K3'),
+  googleTagId: env(process.env.NEXT_PUBLIC_GOOGLE_TAG_ID),
   // Google Ads destination (conversion-account).
-  adsId:       env(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID, 'AW-18058139346'),
-  // GA4 measurement-id. Leeg = GA4 uit.
+  adsId:       env(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID),
+  // GA4 measurement-id. Leeg = GA4 uit. Uitzondering op "geen ID's in de
+  // code": GA4 is geen Ads-conversie, en NEXT_PUBLIC_GA4_ID staat (nog) niet
+  // in de env op de VPS. Zonder deze fallback zou GA4 bij de volgende build
+  // stil uitgaan. Weg te halen zodra de env hem heeft.
   ga4Id:       env(process.env.NEXT_PUBLIC_GA4_ID, 'G-CSC9H9DFWN'),
 
   // Conversielabels (het deel ná de slash in AW-xxx/LABEL). Een leeg label
   // betekent: deze conversie wordt NIET naar Ads gestuurd (wel gelogd).
   labels: {
-    trial_signup_completed: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_TRIAL_SIGNUP_LABEL, 'SuNcCLS1xK4cENKt5aJD'),
-    lead_submitted:         env(process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL,         'LA8hCIq0rK4cENKt5aJD'),
-    demo_requested:         env(process.env.NEXT_PUBLIC_GOOGLE_ADS_DEMO_LABEL,         'RgjNCPqXrK4cENKt5aJD'),
-    // Geen aankoop-label bekend in repo of omgeving: bewust leeg, nooit verzonnen.
-    purchase_completed:     env(process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL,     ''),
+    trial_signup_completed: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_TRIAL_SIGNUP_LABEL),
+    lead_submitted:         env(process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL),
+    demo_requested:         env(process.env.NEXT_PUBLIC_GOOGLE_ADS_DEMO_LABEL),
+    purchase_completed:     env(process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL),
   } satisfies Record<ConversionEvent, string>,
 
   // GEEN conversiewaarden voor trial, lead en demo (besluit Rudy 10-09-2026).

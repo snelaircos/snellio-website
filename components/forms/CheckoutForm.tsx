@@ -4,7 +4,7 @@
 // wachtwoord. Geen betaalgegevens, geen mandaat: 14 dagen gratis proberen,
 // daarna kiest de klant zelf in de app hoe hij betaalt.
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { TRIAL_DAGEN, VOORWAARDEN } from '@/lib/constants'
 import { trackTrialSignupCompleted, attributionForServer } from '@/lib/tracking'
 
@@ -27,6 +27,9 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
   const [form, setForm] = useState({ companyName: '', email: '', land: 'NL', password: '', hp: '', akkoord: false })
 
   const teKort = form.password.length > 0 && form.password.length < MIN_WACHTWOORD
+  // Tegen dubbel versturen (twee klikken vóór de knop uitgeschakeld is): één
+  // aanmeldverzoek tegelijk. Na een fout mag het opnieuw.
+  const bezig = useRef(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -40,8 +43,11 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
       setErrorMessage('Vink aan dat je akkoord gaat met de algemene voorwaarden.')
       return
     }
+    if (bezig.current) return
+    bezig.current = true
     setStatus('loading')
     setErrorMessage('')
+    let geslaagd = false
     try {
       const response = await fetch('/api/aanmelden', {
         method: 'POST',
@@ -57,6 +63,7 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
         }
         throw new Error(data.error || 'Er is iets misgegaan')
       }
+      geslaagd = true
       setStatus('success')
       setLoginUrl(data.login_url)
       // Conversie pas nu: /api/aanmelden gaf ok → account + tenant bestaan.
@@ -71,6 +78,8 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
       console.error('Aanmelden error:', error)
       setStatus('error')
       setErrorMessage(error instanceof Error ? error.message : 'Er ging iets mis. Probeer het opnieuw of neem contact op.')
+    } finally {
+      if (!geslaagd) bezig.current = false
     }
   }
 

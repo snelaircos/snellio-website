@@ -3,7 +3,12 @@
 // omdat een Next-routebestand alleen HTTP-handlers mag exporteren en omdat de
 // logica testbaar moet zijn zonder Supabase.
 //
-// Bewaard bij het account (user_metadata.attributie):
+// Sinds 15-12-2026 gaan de klik-ID's NIET meer in user_metadata: die metadata
+// zit in het sessietoken van de tenant en hij kan hem zelf wijzigen. Ze gaan
+// naar de tabel aanmelding_klik_id (app-repo, migratie 20261094; alleen de
+// service role kan erbij), zie splitsKlikId en de route /api/aanmelden.
+//
+// Verwerkt (verwerkAttributie):
 //  - consent_ads / consent_analytics: 'granted' | 'denied' | 'unknown'
 //    ('unknown' = nog niet gekozen; nooit tot een boolean geplet);
 //  - verkeerscontext: first_landing_page, first_referrer, captured_at;
@@ -37,4 +42,43 @@ export function verwerkAttributie(raw: unknown): Record<string, string> & { cons
   for (const k of CONTEXT_KEYS) { const v = src[k]; if (typeof v === 'string' && v.trim()) out[k] = v.trim().slice(0, MAX_LEN) }
   if (consentAds === 'granted') for (const k of CLICK_KEYS) { const v = src[k]; if (typeof v === 'string' && v.trim()) out[k] = v.trim().slice(0, MAX_LEN) }
   return out
+}
+
+/** Klik-ID-rij voor de tabel aanmelding_klik_id (zonder user_id en aanmeld_op). */
+export interface KlikIdRij {
+  gclid?:  string
+  gbraid?: string
+  wbraid?: string
+  /** Moment waarop de site de klik-ID uit de URL las (browser), of null. */
+  klik_op: string | null
+}
+
+function geldigeDatum(v: unknown): string | null {
+  if (typeof v !== 'string' || !v.trim()) return null
+  const t = Date.parse(v)
+  if (Number.isNaN(t)) return null
+  // Niet in de toekomst en niet ouder dan een jaar: anders is het geen bruikbaar klikmoment.
+  if (t > Date.now() + 5 * 60_000 || t < Date.now() - 366 * 86_400_000) return null
+  return new Date(t).toISOString()
+}
+
+/**
+ * Splitst de verwerkte herkomst: de klik-ID's apart (eigen tabel, onzichtbaar
+ * voor de tenant), de rest blijft bij het account. Zonder klik-ID (of zonder
+ * toestemming, dan heeft verwerkAttributie ze al weggelaten) is klikId null.
+ */
+export function splitsKlikId<T extends Record<string, string>>(attributie: T): { metadata: T; klikId: KlikIdRij | null } {
+  const metadata = { ...attributie }
+  const klik: KlikIdRij = { klik_op: null }
+  let gevonden = false
+  for (const k of CLICK_KEYS) {
+    if (k in metadata) {
+      const v = metadata[k]
+      delete (metadata as Record<string, string>)[k]
+      if (typeof v === 'string' && v) { klik[k] = v; gevonden = true }
+    }
+  }
+  if (!gevonden || attributie.consent_ads !== 'granted') return { metadata, klikId: null }
+  klik.klik_op = geldigeDatum(attributie.attribution_captured_at)
+  return { metadata, klikId: klik }
 }

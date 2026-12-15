@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { TRACKING, sendTo, type ConversionEvent } from './config'
+import { sha256EmailVoorGoogle } from './enhanced'
 import { readConsent, consentStatus, applyConsent, onConsentChange, adsConsentGranted, type ConsentState, type ConsentStatus } from './consent'
 import {
   captureContext, getContext, captureAttribution, getAttribution, attributionForServer, promoteAttributionOnConsent, hasClickId,
@@ -305,9 +306,14 @@ export function reportConversionResult(report: ConversionReport): void {
  * transaction_id = user-id → één conversie per account, ook na refresh.
  */
 export async function trackTrialSignupCompleted(p: { userId: string; email?: string }): Promise<ConversionResult> {
-  // Enhanced Conversions: gtag hasht de e-mail zelf en houdt zich aan
-  // ad_user_data-consent (bij denied wordt niets meegestuurd).
-  if (p.email) gtag('set', 'user_data', { email: p.email })
+  // Enhanced conversions: alleen na toestemming ("Alles accepteren") en alleen
+  // gehasht (SHA-256, genormaliseerd volgens Google, zie ./enhanced). Het
+  // leesbare adres komt nooit in de dataLayer. Lukt hashen niet, dan gaat er
+  // geen e-mail mee; de conversie zelf gaat wel.
+  if (p.email && consentStatus() === 'granted') {
+    const hash = await sha256EmailVoorGoogle(p.email)
+    if (hash) gtag('set', 'user_data', { sha256_email_address: hash })
+  }
   // Bewust ZONDER value/currency: de proefperiode is gratis. De echte omzet
   // meldt de app als purchase_completed, zodra er daadwerkelijk betaald is.
   const transactionId = `signup_${p.userId}`
@@ -344,6 +350,25 @@ export function trackDemoRequested(p: { leadId: string }): Promise<ConversionRes
     event:         'demo_requested',
     transactionId: `demo_${p.leadId}`,   // geen value: een demo-aanvraag is geen omzet
   })
+}
+
+/**
+ * Klik op de WhatsApp-knop: telt als demo-aanvraag (zelfde conversie-actie als
+ * het demoformulier; in Google Ads secundair, telt niet mee voor het bieden).
+ * Eén keer per tab-sessie: wie vaker klikt, telt één keer. Geen persoonsgegevens.
+ */
+const WA_SESSIE_KEY = 'snellio:wa_demo_sessie'
+export function trackWhatsAppDemoClick(): Promise<ConversionResult> {
+  if (typeof window === 'undefined') return Promise.resolve('unavailable')
+  let id: string | null = null
+  try { id = sessionStorage.getItem(WA_SESSIE_KEY) } catch { /* negeer */ }
+  if (!id) {
+    id = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
+    try { sessionStorage.setItem(WA_SESSIE_KEY, id) } catch { /* negeer */ }
+  }
+  return trackGoogleAdsConversion({ event: 'demo_requested', transactionId: `whatsapp_${id}` })
 }
 
 /**
