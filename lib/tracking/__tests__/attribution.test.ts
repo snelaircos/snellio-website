@@ -29,6 +29,16 @@ describe('marketingattributie', () => {
     expect(s.captured_at).toBeTruthy()
   })
 
+  it('E2. lange klik-ID (300 tekens) blijft heel; langer dan 512 wordt weggelaten, nooit ingekort', async () => {
+    document.cookie = 'snellio_consent=granted'
+    const lang = 'C' + 'x'.repeat(299)
+    setUrl(`/?gclid=${lang}&wbraid=${'w'.repeat(600)}`)
+    const t = await tracking(); t.initTracking()
+    const s = t.attributionForServer()
+    expect(s.gclid).toBe(lang)
+    expect('wbraid' in s).toBe(false)
+  })
+
   it('H. consent denied → geen click-id naar de server en geen attributiecookie; utm en context wel; consent_ads "denied"', async () => {
     document.cookie = 'snellio_consent=denied'
     setReferrer('https://www.google.com/'); setUrl(LANDING)

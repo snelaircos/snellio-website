@@ -151,8 +151,11 @@ describe('POST /api/aanmelden', () => {
   })
 
   it('whitelist en begrenzing: onbekende velden en te lange waarden komen niet in de metadata', () => {
-    const out = verwerkAttributie({ consent_ads: 'granted', email: 'x@y.nl', gclid: 'G'.repeat(500), first_landing_page: '/' })
+    const out = verwerkAttributie({ consent_ads: 'granted', email: 'x@y.nl', gclid: 'G'.repeat(500), first_landing_page: '/' + 'p'.repeat(300) })
     expect('email' in out).toBe(false)
-    expect((out.gclid as string).length).toBe(200)
+    // Klik-ID's worden nooit ingekort (afgeknipt = waardeloos): tot 512 heel, langer = weg.
+    expect((out.gclid as string).length).toBe(500)
+    expect((out.first_landing_page as string).length).toBe(200)
+    expect('gclid' in verwerkAttributie({ consent_ads: 'granted', gclid: 'G'.repeat(513) })).toBe(false)
   })
 })

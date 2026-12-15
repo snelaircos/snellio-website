@@ -62,6 +62,11 @@ export interface ServerAttribution {
 }
 
 const clean = (v: string | null) => (v ?? '').trim().slice(0, MAX_LEN)
+// Klik-ID's nooit inkorten: een afgeknipte gclid is waardeloos (offline
+// conversies). Langer dan 512 tekens (de kolomgrens in aanmelding_klik_id) =
+// geen geldige klik-ID, dan weglaten.
+const MAX_KLIK_LEN = 512
+const cleanKlik = (v: string | null) => { const t = (v ?? '').trim(); return t.length <= MAX_KLIK_LEN ? t : '' }
 
 function ownHost(hostname: string): boolean {
   if (typeof window === 'undefined') return false
@@ -107,7 +112,11 @@ function fromUrl(): Attribution | null {
   if (typeof window === 'undefined') return null
   const p = new URLSearchParams(window.location.search)
   const out: Attribution = {}
-  for (const k of [...CLICK_KEYS, ...UTM_KEYS]) {
+  for (const k of CLICK_KEYS) {
+    const v = cleanKlik(p.get(k))
+    if (v) out[k] = v
+  }
+  for (const k of UTM_KEYS) {
     const v = clean(p.get(k))
     if (v) out[k] = v
   }

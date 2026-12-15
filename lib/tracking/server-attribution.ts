@@ -24,6 +24,9 @@ const CONTEXT_KEYS = [
   'landing_page', 'referrer', 'attribution_captured_at',
 ] as const
 const MAX_LEN = 200
+// Klik-ID's niet inkorten (een afgeknipte gclid is waardeloos); langer dan de
+// kolomgrens van aanmelding_klik_id (512) = weglaten.
+const MAX_KLIK_LEN = 512
 
 function consentVan(v: unknown): ConsentStatus {
   if (v === true)  return 'granted'   // oudere client (boolean)
@@ -40,7 +43,7 @@ export function verwerkAttributie(raw: unknown): Record<string, string> & { cons
     consent_analytics: 'consent_analytics' in src ? consentVan(src.consent_analytics) : consentAds,
   }
   for (const k of CONTEXT_KEYS) { const v = src[k]; if (typeof v === 'string' && v.trim()) out[k] = v.trim().slice(0, MAX_LEN) }
-  if (consentAds === 'granted') for (const k of CLICK_KEYS) { const v = src[k]; if (typeof v === 'string' && v.trim()) out[k] = v.trim().slice(0, MAX_LEN) }
+  if (consentAds === 'granted') for (const k of CLICK_KEYS) { const v = src[k]; if (typeof v === 'string' && v.trim() && v.trim().length <= MAX_KLIK_LEN) out[k] = v.trim() }
   return out
 }
 
