@@ -9,6 +9,8 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { isWegwerpEmail, WEGWERP_FOUT, WEGWERP_CODE } from '@/lib/wegwerp-email'
+import { meldGeblokkeerdeAanmelding } from '@/lib/aanmelding-geblokkeerd'
 import { rateLimit, clientIp, emailDomein } from '@/lib/rate-limit'
 import { VOORWAARDEN } from '@/lib/constants'
 import { verwerkAttributie, CLICK_KEYS } from '@/lib/tracking/server-attribution'
@@ -51,6 +53,15 @@ export async function POST(req: NextRequest) {
   // en gaf de klant ten onrechte het idee dat hij Pro had gekozen.
   if (!bedrijfsnaam) return NextResponse.json({ error: 'Bedrijfsnaam is verplicht' }, { status: 400 })
   if (!EMAIL_RE.test(email)) return NextResponse.json({ error: 'Geldig e-mailadres is verplicht' }, { status: 400 })
+  // Wegwerp-e-mailadres (temp-mail en dergelijke, 28-12-2026): weigeren vóór
+  // er iets wordt aangemaakt — geen gebruiker, geen tenant, geen mail. Wel
+  // vastleggen (e-mail, tijdstip, IP). Gewone gratis adressen (gmail, hotmail,
+  // ziggo …) gaan gewoon door. veld: 'email' → het formulier zet de melding
+  // bij het e-mailveld.
+  if (isWegwerpEmail(email)) {
+    await meldGeblokkeerdeAanmelding({ email, ip, bron: 'snellio.nl/aanmelden' })
+    return NextResponse.json({ error: WEGWERP_FOUT, code: WEGWERP_CODE, veld: 'email' }, { status: 400 })
+  }
   if (password.length < 8) return NextResponse.json({ error: 'Wachtwoord moet minimaal 8 tekens zijn' }, { status: 400 })
   // Acceptatie voorwaarden (art. 3.2) is verplicht bij registratie.
   if (body.voorwaarden_akkoord !== true)

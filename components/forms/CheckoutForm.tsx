@@ -24,6 +24,8 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
   const [status, setStatus] = useState<Status>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [loginUrl, setLoginUrl] = useState('')
+  // Melding bij het e-mailveld (tijdelijk e-mailadres geweigerd, 28-12-2026).
+  const [emailFout, setEmailFout] = useState('')
   const [form, setForm] = useState({ companyName: '', email: '', land: 'NL', password: '', hp: '', akkoord: false })
 
   const teKort = form.password.length > 0 && form.password.length < MIN_WACHTWOORD
@@ -50,6 +52,13 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
       })
       const data = await response.json()
       if (!response.ok) {
+        if (data.code === 'wegwerp_email') {
+          // Tijdelijk e-mailadres: de melding hoort bij het e-mailveld, niet onderaan.
+          setStatus('idle')
+          setEmailFout(data.error || 'Gebruik een zakelijk of vast e-mailadres. Tijdelijke e-mailadressen kunnen we niet accepteren.')
+          document.getElementById('email')?.focus()
+          return
+        }
         if (data.code === 'email_exists' || response.status === 409) {
           setStatus('email_exists')
           setErrorMessage(data.error || 'Dit e-mailadres is al geregistreerd.')
@@ -96,8 +105,12 @@ export default function CheckoutForm({ selectedPackage }: CheckoutFormProps) {
       </div>
       <div>
         <label htmlFor="email" className={label}>E-mailadres *</label>
-        <input id="email" type="email" required placeholder="jan@uwbedrijf.nl" className={input} autoComplete="email"
-          value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
+        <input id="email" type="email" required placeholder="jan@uwbedrijf.nl" className={emailFout ? input.replace('border-[var(--border)]', 'border-red-400') : input} autoComplete="email"
+          aria-invalid={emailFout ? true : undefined} aria-describedby={emailFout ? 'email-fout' : undefined}
+          value={form.email} onChange={e => { setEmailFout(''); setForm(f => ({ ...f, email: e.target.value })) }} />
+        {emailFout && (
+          <p id="email-fout" role="alert" className="mt-1.5 text-sm text-red-400">{emailFout}</p>
+        )}
       </div>
       <div>
         <label htmlFor="land" className={label}>Land *</label>
