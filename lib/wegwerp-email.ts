@@ -39,17 +39,26 @@ export function normaliseerDomein(domein: string | null | undefined): string {
   return (domein ?? '').trim().toLowerCase().replace(/\.+$/, '')
 }
 
-/** Is dit domein, of een domein erboven (x.nspremium.com → nspremium.com),
- *  een wegwerpdomein? Het topdomein alleen (com, nl) telt nooit. */
+/** Staat het domein, of een domein erboven (x.nspremium.com → nspremium.com),
+ *  in de eigen lijst? Los van de open lijst, zodat de eigen lijst apart te
+ *  testen is (nspremium.com staat ook in de open lijst). `lijst` alleen voor tests. */
+export function opEigenLijst(domein: string | null | undefined, lijst: readonly string[] = EIGEN_WEGWERPDOMEINEN): boolean {
+  const d = normaliseerDomein(domein)
+  if (!d || !d.includes('.')) return false
+  const set = lijst === EIGEN_WEGWERPDOMEINEN ? eigen : new Set(lijst.map(x => normaliseerDomein(x)))
+  const delen = d.split('.')
+  for (let i = 0; i < delen.length - 1; i++) {
+    if (set.has(delen.slice(i).join('.'))) return true
+  }
+  return false
+}
+
+/** Is dit domein, of een domein erboven, een wegwerpdomein (open lijst of
+ *  eigen lijst)? Het topdomein alleen (com, nl) telt nooit. */
 export function isWegwerpDomein(domein: string | null | undefined): boolean {
   const d = normaliseerDomein(domein)
   if (!d || !d.includes('.')) return false
-  if (isDisposableEmailDomain(d)) return true
-  const delen = d.split('.')
-  for (let i = 0; i < delen.length - 1; i++) {
-    if (eigen.has(delen.slice(i).join('.'))) return true
-  }
-  return false
+  return isDisposableEmailDomain(d) || opEigenLijst(d)
 }
 
 /** Het domein na de @ (via emailDomein uit lib/rate-limit), genormaliseerd. */
