@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import mollie from '@mollie/api-client'
+import { isWegwerpEmail, WEGWERP_FOUT, WEGWERP_CODE } from '@/lib/wegwerp-email'
+import { meldGeblokkeerdeAanmelding } from '@/lib/aanmelding-geblokkeerd'
+import { clientIp } from '@/lib/rate-limit'
 
 // Maandelijkse abonnementsprijzen
 const PACKAGE_PRICES: Record<string, string> = {
@@ -39,6 +42,13 @@ export async function POST(req: NextRequest) {
 
     if (fetchError || !signup)
       return NextResponse.json({ error: 'Aanmelding niet gevonden' }, { status: 404 })
+
+    // Wegwerp-e-mailadres (28-12-2026): ook deze oude route (aanmelding met
+    // €0,01-betaling) maakt geen gebruiker of tenant aan voor een tijdelijk adres.
+    if (isWegwerpEmail(signup.email)) {
+      await meldGeblokkeerdeAanmelding({ email: String(signup.email ?? '').trim().toLowerCase(), ip: clientIp(req.headers), bron: 'snellio.nl/checkout-verify' })
+      return NextResponse.json({ error: WEGWERP_FOUT, code: WEGWERP_CODE, veld: 'email' }, { status: 400 })
+    }
 
     if (!signup.payment_id)
       return NextResponse.json({ error: 'Betaling niet gevonden' }, { status: 404 })
