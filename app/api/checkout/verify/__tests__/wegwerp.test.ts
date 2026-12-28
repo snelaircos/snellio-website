@@ -57,7 +57,7 @@ describe('POST /api/checkout/verify — wegwerp-e-mailadressen', () => {
     expect(await res.json()).toEqual({ error: WEGWERP_FOUT, code: 'wegwerp_email', veld: 'email' })
     expect(state.mollie).toBe(0)
     expect(state.auth).toEqual([])
-    expect(state.inserts).toEqual([])
+    expect(state.inserts).toEqual(['aanmelding_geblokkeerd'])   // alleen het weigerlog
   })
 
   it('gewoon adres: gaat door naar de Mollie-controle (zoals voorheen)', async () => {

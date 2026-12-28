@@ -11,6 +11,7 @@ const state = {
   auth: [] as string[],
   inserts: [] as Array<{ table: string; row: Row }>,
   createUserArgs: [] as Row[],
+  logFout: null as null | { message: string },
 }
 
 vi.mock('@supabase/supabase-js', () => ({
@@ -23,7 +24,7 @@ vi.mock('@supabase/supabase-js', () => ({
     from: (table: string) => ({
       insert: (row: Row) => {
         state.inserts.push({ table, row })
-        const res = { error: null }
+        const res = { error: table === 'aanmelding_geblokkeerd' ? state.logFout : null }
         return { then: (fn: (r: typeof res) => unknown) => Promise.resolve(fn(res)) }
       },
     }),
@@ -43,9 +44,10 @@ function post(body: Row) {
 }
 const basis = { company_name: 'Test BV', land: 'NL', password: 'wachtwoord123', voorwaarden_akkoord: true, voorwaarden_versie: '2.1' }
 const aangemaakt = () => state.inserts.filter(i => ['bedrijfsgegevens', 'monteurs', 'pending_signups'].includes(i.table)).map(i => i.table)
+const logRijen = () => state.inserts.filter(i => i.table === 'aanmelding_geblokkeerd').map(i => i.row)
 
 beforeEach(() => {
-  state.auth = []; state.inserts = []; state.createUserArgs = []
+  state.auth = []; state.inserts = []; state.createUserArgs = []; state.logFout = null
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://supabase.local'
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-key'
   vi.spyOn(console, 'info').mockImplementation(() => {})
@@ -60,8 +62,22 @@ describe('POST /api/aanmelden — wegwerp-e-mailadressen', () => {
       expect(await res.json()).toEqual({ error: WEGWERP_FOUT, code: 'wegwerp_email', veld: 'email' })
       expect(state.auth).toEqual([])          // geen listUsers, geen createUser
       expect(aangemaakt()).toEqual([])        // geen bedrijfsgegevens, monteur of pending_signups
+      expect(logRijen()).toHaveLength(1)      // wel vastgelegd in aanmelding_geblokkeerd
     })
   }
+
+  it('vastgelegd: e-mail (kleine letters), domein, IP, bron en reden', async () => {
+    await post({ ...basis, email: ' NAAM@Sub.NSPremium.com ' })
+    expect(logRijen()).toEqual([{ email: 'naam@sub.nspremium.com', domein: 'sub.nspremium.com', ip: expect.stringMatching(/^198\.51\.100\.\d+$/), reden: 'wegwerp_email', bron: 'snellio.nl/aanmelden' }])
+  })
+
+  it('lukt het vastleggen niet (bv. tabel bestaat nog niet), dan wordt toch geweigerd', async () => {
+    state.logFout = { message: 'relation "public.aanmelding_geblokkeerd" does not exist' }
+    const res = await post({ ...basis, email: 'hager90080@nspremium.com' })
+    expect(res.status).toBe(400)
+    expect(state.auth).toEqual([])
+    expect(aangemaakt()).toEqual([])
+  })
 
   it('de melding is Nederlands', async () => {
     const res = await post({ ...basis, email: 'hager90080@nspremium.com' })
@@ -90,6 +106,7 @@ describe('POST /api/aanmelden — wegwerp-e-mailadressen', () => {
       expect((await res.json()).ok).toBe(true)
       expect(state.createUserArgs[0]).toMatchObject({ email })
       expect(aangemaakt()).toEqual(['bedrijfsgegevens', 'monteurs', 'pending_signups'])
+      expect(logRijen()).toEqual([])          // een gewone aanmelding komt niet in het weigerlog
     })
   }
 })
