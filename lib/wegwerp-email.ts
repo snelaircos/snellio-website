@@ -24,6 +24,8 @@ import { emailDomein } from '@/lib/rate-limit'
  *  Alleen het domein, zonder @; subdomeinen tellen vanzelf mee. */
 export const EIGEN_WEGWERPDOMEINEN: readonly string[] = [
   'nspremium.com', // temp-mail.org — tenant Compro, 26-12-2026
+  'tempmail.com',  // niet in de open lijst (2.11.0) — Rudy 28-12-2026
+  'temp-mail.io',  // niet in de open lijst (2.11.0) — Rudy 28-12-2026
 ]
 
 /** De melding voor de aanmelder (bij het e-mailveld). */

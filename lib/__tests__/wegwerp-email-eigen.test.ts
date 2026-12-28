@@ -18,6 +18,22 @@ describe('eigen lijst met wegwerpdomeinen (open lijst uitgezet)', () => {
     expect(isWegwerpEmail('NAAM@NSPREMIUM.COM')).toBe(true)
     expect(isWegwerpEmail('x@nspremium.com.')).toBe(true)
   })
+  it('weigert tempmail.com en temp-mail.io via de eigen lijst (staan niet in de open lijst)', () => {
+    for (const d of ['tempmail.com', 'temp-mail.io']) {
+      expect(isWegwerpEmail(`iemand@${d}`)).toBe(true)
+      expect(isWegwerpEmail(`iets@sub.${d}`)).toBe(true)
+      expect(isWegwerpEmail(`NAAM@${d.toUpperCase()}`)).toBe(true)
+      expect(isWegwerpEmail(`x@${d}.`)).toBe(true)
+    }
+  })
+  it('lijkende domeinen van tempmail.com en temp-mail.io niet', () => {
+    expect(isWegwerpEmail('a@mytempmail.com')).toBe(false)
+    expect(isWegwerpEmail('a@tempmail.co')).toBe(false)
+    expect(isWegwerpEmail('a@tempmail.com.nl')).toBe(false)
+    expect(isWegwerpEmail('a@temp-mail.info')).toBe(false)
+    expect(isWegwerpEmail('a@nottemp-mail.io')).toBe(false)
+    expect(isWegwerpEmail('a@temp-mail.io.example.nl')).toBe(false)
+  })
   it('alleen op een labelgrens: lijkende domeinen niet', () => {
     expect(isWegwerpEmail('a@notnspremium.com')).toBe(false)
     expect(isWegwerpEmail('a@nspremium.co')).toBe(false)

@@ -61,6 +61,10 @@ describe('wegwerp-e-mailadressen', () => {
   })
   it('eigen lijst bevat nspremium.com; vaste melding en code', () => {
     expect(EIGEN_WEGWERPDOMEINEN).toContain('nspremium.com')
+    expect(EIGEN_WEGWERPDOMEINEN).toContain('tempmail.com')
+    expect(EIGEN_WEGWERPDOMEINEN).toContain('temp-mail.io')
+    expect(isWegwerpEmail('iemand@tempmail.com')).toBe(true)
+    expect(isWegwerpEmail('iemand@temp-mail.io')).toBe(true)
     expect(WEGWERP_FOUT).toBe('Gebruik een zakelijk of vast e-mailadres. Tijdelijke e-mailadressen kunnen we niet accepteren.')
     expect(WEGWERP_CODE).toBe('wegwerp_email')
   })
